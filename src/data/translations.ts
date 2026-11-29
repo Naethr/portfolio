@@ -479,9 +479,9 @@ export const translations = {
     navigationLinks,
     hero: {
       headline: "Théo Villalba",
-      role: "Développeur Fullstack",
+      role: "Développeur Fullstack & IA",
       introduction:
-        "Je conçois des applications web claires et durables, de l’interface à la logique métier.",
+        "J'aime coder, expérimenter et donner vie à de nouvelles idées. Bienvenue sur mon site.",
       projectsCta: "Voir les projets",
       contactCta: "Me contacter",
       waypointsLabel: "Accès aux sections",
@@ -583,9 +583,9 @@ export const translations = {
     ],
     hero: {
       headline: "Théo Villalba",
-      role: "Full-Stack Developer",
+      role: "Fullstack & AI Developer",
       introduction:
-        "I build clear, lasting web applications, from interface to business logic.",
+        "I enjoy coding, experimenting, and bringing new ideas to life. Welcome to my website.",
       projectsCta: "View projects",
       contactCta: "Contact me",
       waypointsLabel: "Section shortcuts",

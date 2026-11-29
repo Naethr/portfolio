@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight, GitBranch } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 
 import type { Project } from "@/data/portfolio";
 import type { Language, PortfolioTranslations } from "@/data/translations";
@@ -115,13 +115,9 @@ export function ProjectCard({ project, copy, language }: ProjectCardProps) {
   const titleId = `project-${project.slug}-title`;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    <article
       aria-labelledby={titleId}
-      className="project-card group relative flex min-w-0 flex-col overflow-hidden border"
+      className="project-card reveal-item group relative flex min-w-0 flex-col overflow-hidden border"
     >
       <span aria-hidden="true" className="project-card-corner" />
       {project.screenshot ? (
@@ -166,6 +162,6 @@ export function ProjectCard({ project, copy, language }: ProjectCardProps) {
           </div>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

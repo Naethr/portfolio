@@ -1,0 +1,20 @@
+Local variable fonts — retrieved 2026-11-29
+
+Inter-Latin.woff2: normal, weight axis 100–900 (48,256 bytes).
+https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2
+SHA-256: 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62
+License: Inter-OFL.txt (SIL OFL 1.1), copied from:
+https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt
+
+SpaceGrotesk-Latin.woff2: normal, weight axis 300–700 (22,288 bytes).
+https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk:vf@latest/latin-wght-normal.woff2
+SHA-256: 0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d
+License: SpaceGrotesk-OFL.txt (SIL OFL 1.1), copied from:
+https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt
+
+The Latin subsets cover the French/English text currently used on this site,
+including accented characters and French ligatures. These are not full
+Latin Extended subsets (for example, uppercase Y with diaeresis is absent).
+The files are served locally through next/font/local, with preloading and
+adjusted Arial fallback metrics. No font download is needed at build time.
+Previous Marcellus/Manrope resources and licenses are retained.

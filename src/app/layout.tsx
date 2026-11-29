@@ -2,19 +2,21 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const manrope = localFont({
-  src: "../fonts/Manrope-Latin.woff2",
-  weight: "200 800",
-  variable: "--font-manrope",
+const inter = localFont({
+  src: "../fonts/Inter-Latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
-const marcellus = localFont({
-  src: "../fonts/Marcellus-Latin.woff2",
-  weight: "400",
-  variable: "--font-marcellus",
+const spaceGrotesk = localFont({
+  src: "../fonts/SpaceGrotesk-Latin.woff2",
+  weight: "300 700",
+  variable: "--font-space-grotesk",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
+  fallback: ["Arial", "sans-serif"],
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
@@ -89,7 +91,7 @@ export default function RootLayout({
       lang="fr"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${manrope.variable} ${marcellus.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full scroll-smooth antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

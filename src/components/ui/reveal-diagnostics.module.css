@@ -1,0 +1,49 @@
+.panel {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 100;
+  width: min(24rem, calc(100vw - 1.5rem));
+  max-height: min(80dvh, 48rem);
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--nav-popover-background);
+  color: var(--text-primary);
+  box-shadow: 0 4px 24px #0004;
+  font: 12px/1.5 monospace;
+  overflow-wrap: anywhere;
+}
+.panel summary { cursor: pointer; font-weight: 700; }
+.panel p, .panel dl, .panel details, .panel label { margin-top: 0.65rem; }
+.panel dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 0.6rem; }
+.panel dd { margin: 0; text-align: right; }
+.panel button, .panel select {
+  width: 100%;
+  min-height: 2.5rem;
+  margin-top: 0.5rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 0.2rem;
+  background: var(--surface-inset);
+  color: var(--text-primary);
+}
+.panel button { cursor: pointer; }
+.panel button:disabled { cursor: default; opacity: 0.6; }
+.panel button:focus-visible, .panel select:focus-visible { outline: 2px solid var(--focus-ring); }
+.panel pre { margin-top: 0.65rem; white-space: pre-wrap; font: inherit; }
+.demoViewport { height: 7.5rem; overflow: clip; padding-top: 0.25rem; }
+.demo {
+  padding: 0.65rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.2rem;
+  color: var(--text-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo[data-running] { animation: diagnostic-reveal-test 1s ease-out; }
+}
+@keyframes diagnostic-reveal-test {
+  from { opacity: 0; transform: translateY(70px); }
+  to { opacity: 1; transform: translateY(0); }
+}

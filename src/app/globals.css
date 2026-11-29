@@ -83,7 +83,7 @@
   --project-link: var(--ivory);
   --project-link-hover: #d0b98c;
   --hero-background: radial-gradient(ellipse at 76% 44%, rgba(47, 96, 94, 0.24), transparent 43%),
-    linear-gradient(116deg, #071b1b 4%, #0b2425 52%, #102c2d 100%);
+    linear-gradient(116deg, #091c27 4%, #102b38 52%, #163541 100%);
   --hero-grid-line: rgba(141, 180, 157, 0.035);
   --hero-rule: rgba(189, 166, 122, 0.32);
   --hero-heading: var(--ivory);
@@ -95,11 +95,6 @@
   --hero-secondary-border: rgba(189, 166, 122, 0.54);
   --hero-secondary-text: var(--ivory);
   --hero-secondary-hover: rgba(189, 166, 122, 0.14);
-  --hero-orbit-line: rgba(189, 166, 122, 0.56);
-  --hero-orbit-line-soft: rgba(189, 166, 122, 0.22);
-  --hero-orbit-jade: rgba(127, 169, 155, 0.68);
-  --hero-orbit-center: #1b3838;
-  --hero-orbit-label-background: #091e20;
   --shadow-xl: 0 25px 70px -52px rgba(0, 0, 0, 0.9);
   --shadow-control: 0 12px 32px -24px rgba(0, 0, 0, 0.82);
   --focus-ring: #d5bc8b;
@@ -188,7 +183,7 @@
   --project-link: #172a1e;
   --project-link-hover: #655437;
   --hero-background: radial-gradient(ellipse at 76% 44%, rgba(86, 138, 137, 0.14), transparent 44%),
-    linear-gradient(116deg, #edf3ef 4%, #e3eeeb 56%, #d7e8e5 100%);
+    linear-gradient(116deg, #edf3f4 4%, #e3edf0 56%, #d7e6e9 100%);
   --hero-grid-line: rgba(49, 95, 74, 0.045);
   --hero-rule: rgba(101, 84, 55, 0.34);
   --hero-heading: #172a1e;
@@ -200,11 +195,6 @@
   --hero-secondary-border: rgba(101, 84, 55, 0.54);
   --hero-secondary-text: #172a1e;
   --hero-secondary-hover: rgba(101, 84, 55, 0.1);
-  --hero-orbit-line: rgba(101, 84, 55, 0.56);
-  --hero-orbit-line-soft: rgba(101, 84, 55, 0.3);
-  --hero-orbit-jade: rgba(49, 95, 74, 0.63);
-  --hero-orbit-center: #dae8e4;
-  --hero-orbit-label-background: #cedfdb;
   --shadow-xl: 0 25px 70px -52px rgba(35, 61, 49, 0.42);
   --shadow-control: 0 12px 32px -24px rgba(35, 61, 49, 0.48);
   --focus-ring: #655437;
@@ -233,10 +223,10 @@
   --color-jade: var(--jade);
   --color-ivory: var(--ivory);
   --color-sage: var(--sage);
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-inter);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-display: var(--font-marcellus);
-  --font-tech: var(--font-marcellus);
+  --font-display: var(--font-space-grotesk);
+  --font-tech: var(--font-space-grotesk);
 }
 
 *,
@@ -263,7 +253,7 @@ body {
   background-color: var(--background);
   background-image: var(--page-gradient);
   color: var(--foreground);
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   letter-spacing: -0.01em;
   text-rendering: optimizeLegibility;
   transition:
@@ -339,7 +329,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-marcellus), Georgia, serif;
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
   font-synthesis: none;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -403,12 +393,12 @@ p {
 /* The header and hero use one uninterrupted visual field. */
 .site-header.theme-nav {
   border: 0;
-  background: linear-gradient(116deg, #071b1b 4%, #0b2425 52%, #102c2d 100%);
+  background: linear-gradient(116deg, #091c27 4%, #102b38 52%, #163541 100%);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .site-header.theme-nav {
-  background: linear-gradient(116deg, #edf3ef 4%, #e3eeeb 56%, #d7e8e5 100%);
+  background: linear-gradient(116deg, #edf3f4 4%, #e3edf0 56%, #d7e6e9 100%);
   box-shadow: none;
 }
 
@@ -422,10 +412,10 @@ p {
   border-bottom: 1px solid var(--hero-rule);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .site-header-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: auto 1fr auto;
   }
 
   .site-header-inner > nav {
@@ -441,6 +431,97 @@ p {
   background:
     linear-gradient(to bottom, transparent calc(100% - var(--hero-projects-hero-fade)), var(--hero-projects-join) 100%),
     var(--hero-background);
+}
+
+/* Match the CSS header before JS measures its actual height. */
+@media (min-width: 1280px) {
+  :root { --site-header-height: 5.5rem; }
+}
+
+/* Decorative WebPs retain their native ratio so the short pulses stay on a rail. */
+.hero-circuits {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 65%, transparent 100%);
+}
+.hero-circuit {
+  position: absolute;
+  width: clamp(11rem, 24vw, 26rem);
+  aspect-ratio: 620 / 1380;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: var(--circuit-opacity, 0.68);
+  mask-image: linear-gradient(var(--circuit-mask-direction), transparent, #000 12%, #000 48%, transparent 94%),
+    linear-gradient(transparent, #000 10%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+.hero-circuit-left {
+  --circuit-mask-direction: 90deg;
+  --circuit-entry: -10px;
+  left: -1.5%;
+  top: 2%;
+  background-image: url("/images/hero/hero-circuits-left.webp");
+}
+.hero-circuit-right {
+  --circuit-mask-direction: 270deg;
+  --circuit-entry: 10px;
+  right: -2%;
+  top: -6%;
+  background-image: url("/images/hero/hero-circuits-right.webp");
+}
+:root[data-theme="light"] .hero-circuit { --circuit-opacity: 0.38; }
+.hero-circuit::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #bda67a 45%, #eed8a8 65%, transparent);
+  border-radius: 50%;
+}
+/* Hand-placed on the straight brass rails at y=463 and y=255 in the sources. */
+.hero-circuit-left::after { left: 25.5%; top: 33.55%; width: 4%; }
+.hero-circuit-right::after { left: 49%; top: 18.48%; width: 5%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-section[data-circuits-ready] .hero-circuit {
+    animation: hero-circuit-reveal 1000ms ease-out both;
+    animation-delay: calc(150ms + var(--circuit-clock, 0ms));
+  }
+  .hero-section[data-circuits-ready] .hero-circuit-right {
+    animation-delay: calc(350ms + var(--circuit-clock, 0ms));
+  }
+  .hero-section[data-circuits-ready] .hero-circuit::after {
+    animation: hero-circuit-pulse 1400ms ease-in-out both;
+    animation-delay: calc(5600ms + var(--circuit-clock, 0ms));
+  }
+  .hero-section[data-circuits-ready] .hero-circuit-right::after {
+    animation-delay: calc(7600ms + var(--circuit-clock, 0ms));
+  }
+}
+@keyframes hero-circuit-reveal {
+  from { opacity: 0; transform: translateX(var(--circuit-entry)); }
+  to { opacity: var(--circuit-opacity, 0.68); transform: translateX(0); }
+}
+@keyframes hero-circuit-pulse {
+  0% { opacity: 0; transform: translateX(0); }
+  25% { opacity: 0.85; }
+  75% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateX(170%); }
+}
+@media (max-width: 767px) {
+  .hero-circuit-left {
+    width: 7rem;
+    left: -1.5rem;
+    top: -2rem;
+    --circuit-opacity: 0.4;
+    mask-image: linear-gradient(90deg, #000, transparent 85%),
+      linear-gradient(#000, transparent 65%);
+  }
+  .hero-circuit-right { display: none; }
+  .hero-circuit::after { display: none; }
+  :root[data-theme="light"] .hero-circuit { --circuit-opacity: 0.22; }
 }
 
 .hero-backdrop {
@@ -467,158 +548,70 @@ p {
   z-index: 1;
 }
 
+/* Text stays in normal flow throughout the introduction, including on mobile. */
 .hero-content {
-  min-height: min(690px, 75svh);
-  padding-top: clamp(4rem, 7vw, 7rem);
-}
-
-@media (min-width: 1024px) {
-  .hero-content {
-    min-height: min(642px, 70svh);
-    padding-top: clamp(2rem, 4vw, 4rem);
-  }
-
-  .hero-copy {
-    margin-left: clamp(2rem, 6vw, 7rem);
-  }
-}
-
-.hero-cartography {
-  position: absolute;
-  top: -1rem;
-  left: -1%;
-  width: min(50vw, 700px);
-  height: auto;
-  opacity: 0.1;
-  mix-blend-mode: screen;
-}
-
-.hero-astral-corner {
-  position: absolute;
-  top: -2rem;
-  right: -2%;
-  width: min(32vw, 440px);
-  height: auto;
-  opacity: 0.08;
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse 95% 115% at 83% 10%, #000 8%, rgba(0, 0, 0, 0.7) 48%, transparent 100%);
-}
-
-.hero-planet {
-  position: absolute;
-  width: auto;
-  height: auto;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-.hero-planet-upper {
-  top: 1.5rem;
-  left: 53%;
-  width: clamp(90px, 11vw, 170px);
-  opacity: 0.26;
-  mask-image: radial-gradient(circle at 50% 52%, #000 27%, transparent 39%);
-}
-
-.hero-planet-lower {
-  right: 1.5%;
-  bottom: 15%;
-  width: clamp(70px, 7vw, 110px);
-  opacity: 0.3;
-  mask-image: radial-gradient(circle at 43% 45%, #000 24%, transparent 42%);
-}
-
-:root[data-theme="light"] .hero-cartography {
-  mix-blend-mode: multiply;
-  opacity: 0.08;
-}
-
-:root[data-theme="light"] .hero-astral-corner {
-  mix-blend-mode: multiply;
-  opacity: 0.06;
-}
-
-:root[data-theme="light"] .hero-planet {
-  mix-blend-mode: multiply;
-  opacity: 0.15;
-}
-
-@media (max-width: 1023px) {
-  .hero-content {
-    min-height: 0;
-    padding-top: clamp(3.5rem, 8vw, 5.5rem);
-  }
-
-  .hero-cartography {
-    top: 0;
-    width: min(58vw, 620px);
-  }
-
-  .hero-planet-upper {
-    top: 20%;
-    right: 3%;
-    left: auto;
-  }
-}
-
-@media (max-width: 639px) {
-  .hero-cartography {
-    top: 10rem;
-    left: -4%;
-    width: 86vw;
-    opacity: 0.06;
-  }
-
-  :root[data-theme="light"] .hero-cartography {
-    opacity: 0.05;
-  }
-
-  .hero-astral-corner {
-    top: -1rem;
-    right: -6%;
-    width: 48vw;
-    opacity: 0.045;
-  }
-
-  .hero-planet-upper {
-    top: 49%;
-    right: -2rem;
-    width: 100px;
-    opacity: 0.17;
-  }
-
-  .hero-planet-lower {
-    display: none;
-  }
-}
-
-.hero-role {
-  color: var(--hero-kicker);
-}
-
-.hero-enter-title {
-  color: var(--hero-heading);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
-}
-
-.hero-enter-description {
-  color: var(--hero-body);
-}
-
-.hero-heading-rule {
   display: flex;
   align-items: center;
-  height: 1px;
-  background: var(--hero-rule);
+  justify-content: center;
+  min-height: calc(100vh - var(--site-header-height, 4.5rem));
+  min-height: calc(100svh - var(--site-header-height, 4.5rem));
+  padding-block: clamp(3rem, 7svh, 6rem);
+  text-align: center;
 }
 
-.hero-heading-rule span {
-  width: 6px;
-  height: 6px;
-  margin-left: auto;
-  border-top: 1px solid var(--hero-kicker);
-  border-right: 1px solid var(--hero-kicker);
-  transform: rotate(45deg);
+.hero-copy { width: min(100%, 90rem); }
+.hero-title {
+  margin: 0;
+  color: var(--hero-heading);
+  font-size: clamp(2.8rem, 8.7vw, 10rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  text-shadow: 0 2px 24px rgb(189 166 122 / 8%);
+}
+.hero-role {
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
+  margin-top: 1.25rem;
+  color: var(--hero-kicker);
+  font-size: clamp(1.3rem, 3.1vw, 3rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.hero-description {
+  max-width: 68ch;
+  margin: 1.5rem auto 0;
+  color: var(--hero-body);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.8;
+}
+.hero-word { white-space: nowrap; }
+.hero-character { position: relative; }
+.hero-heading-rule {
+  height: 1px;
+  width: clamp(5rem, 12vw, 9rem);
+  margin: 1.75rem auto;
+  background: var(--hero-kicker);
+  transform-origin: left;
+}
+.hero-actions { justify-content: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-section[data-writing] .hero-character:not([data-visible]) { visibility: hidden; }
+  .hero-section[data-writing] [data-cursor]::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 0.1em;
+    height: 0.95em;
+    width: 2px;
+    background: var(--hero-kicker);
+    visibility: visible;
+  }
+  .hero-section[data-writing] [data-cursor]:not([data-visible])::after { left: 0; }
+  .hero-section[data-writing] .hero-heading-rule { transform: scaleX(var(--rule-progress, 0)); }
+  .hero-section[data-writing] .hero-actions { opacity: var(--actions-progress, 0); }
+  /* Keyboard users can reach the links immediately. */
+  .hero-section[data-writing] .hero-actions:focus-within { opacity: 1; }
 }
 
 .hero-primary-link {
@@ -639,117 +632,6 @@ p {
 
 .hero-secondary-link:hover {
   background: var(--hero-secondary-hover);
-}
-
-.hero-orbit-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.hero-orbit-dotted,
-.hero-orbit-fine,
-.hero-orbit-track,
-.hero-orbit-connection,
-.hero-orbit-connection-soft,
-.hero-orbit-core-disc,
-.hero-orbit-node-rim,
-.hero-orbit-node-disc {
-  stroke-width: 1;
-}
-
-.hero-orbit-dotted {
-  stroke: var(--hero-orbit-line);
-  stroke-dasharray: 2 11;
-  opacity: 0.7;
-}
-
-.hero-orbit-connection {
-  stroke: var(--hero-orbit-line);
-}
-
-.hero-orbit-fine,
-.hero-orbit-track,
-.hero-orbit-connection-soft,
-.hero-orbit-node-rim {
-  stroke: var(--hero-orbit-line-soft);
-}
-
-.hero-orbit-track-muted,
-.hero-orbit-inner-ring {
-  opacity: 0.48;
-}
-
-.hero-orbit-core-disc {
-  fill: var(--hero-orbit-center);
-  stroke: var(--hero-orbit-line);
-}
-
-.hero-orbit-core-center {
-  fill: var(--hero-kicker);
-}
-
-.hero-orbit-node-rim {
-  fill: var(--hero-orbit-label-background);
-}
-
-.hero-orbit-node-disc {
-  fill: var(--hero-orbit-label-background);
-  stroke: var(--hero-orbit-line);
-}
-
-.hero-orbit-node text {
-  fill: var(--hero-heading);
-  font-family: var(--font-manrope), sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-@media (max-width: 767px) {
-  .hero-orbit-node text {
-    display: none;
-  }
-
-  .hero-orbit-node-icon {
-    transform: translateY(8px);
-  }
-}
-
-.hero-orbit-core,
-.hero-orbit-node {
-  transition: opacity 350ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-art:hover .hero-orbit-core,
-  .hero-art:hover .hero-orbit-node {
-    opacity: 0.76;
-  }
-}
-
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .hero-orbit-turn {
-    transform-box: view-box;
-    transform-origin: center;
-    animation: hero-dial-turn 160s linear infinite;
-  }
-
-  .hero-planet-upper {
-    animation: hero-planet-float 18s ease-in-out infinite alternate;
-  }
-
-  .hero-planet-lower {
-    animation: hero-planet-float 22s ease-in-out -7s infinite alternate-reverse;
-  }
-}
-
-@keyframes hero-dial-turn {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes hero-planet-float {
-  to { transform: translate3d(0, -5px, 0); }
 }
 
 .site-nav-link::after {
@@ -777,34 +659,6 @@ p {
 #parcours,
 #contact {
   scroll-margin-top: 6rem;
-}
-
-.hero-enter {
-  animation: hero-reveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-enter-title {
-  animation-delay: 80ms;
-}
-
-.hero-enter-description {
-  animation-delay: 170ms;
-}
-
-.hero-enter-actions {
-  animation-delay: 260ms;
-}
-
-@keyframes hero-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .projects-backdrop {
@@ -907,7 +761,7 @@ p {
 }
 
 .project-card:focus-within { border-color: var(--project-case-border-active); border-top-color: transparent; }
-.project-card-title { color: var(--text-primary); font-family: var(--font-marcellus); }
+.project-card-title { color: var(--text-primary); font-family: var(--font-space-grotesk); }
 .project-description { color: var(--project-copy); }
 .project-category { border-color: var(--project-case-border); color: var(--project-index); }
 .project-tech { border-color: var(--project-tech-border); background: var(--project-tech-background); color: var(--project-tech-text); }
@@ -1162,10 +1016,6 @@ p {
     transition-duration: 0.01ms !important;
   }
 
-  .hero-enter {
-    animation: none !important;
-  }
-
   .project-card {
     opacity: 1 !important;
     transform: none !important;
@@ -1320,7 +1170,7 @@ p {
 
 [data-theme="light"] .constellation-chart { mix-blend-mode: multiply; }
 
-.constellation-title { color: var(--text-primary); font-family: var(--font-marcellus), Georgia, serif; font-weight: 400; }
+.constellation-title { color: var(--text-primary); font-family: var(--font-space-grotesk), Arial, sans-serif; font-weight: 400; }
 .constellation-intro { color: var(--text-secondary); }
 
 .constellation-atlas {
@@ -1589,4 +1439,104 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .contact-cta { transition: none; }
   .contact-cta:hover { transform: none; }
+}
+
+/* Five opaque, full-width panels. The document keeps its native scroll. */
+:root {
+  --panel-hero: #102b38;
+  --panel-projects: #14363e;
+  --panel-skills: #1b3b40;
+  --panel-profile: #142f3e;
+  --panel-contact: #123139;
+  --panel-grid: var(--hero-grid-line);
+}
+:root[data-theme="light"] {
+  --panel-hero: #e3edf0;
+  --panel-projects: #d8e7e9;
+  --panel-skills: #d1e3df;
+  --panel-profile: #cedee5;
+  --panel-contact: #d0e2e1;
+}
+
+/* Disable the old page-wide layers only on the portfolio, keeping legal pages intact. */
+.site-shell:has(.stacked-panels)::before,
+.site-shell:has(.stacked-panels)::after { content: none; }
+/* All sticky panels share this full-document containing block. In particular,
+   no per-panel wrapper, padding spacer or scroll container limits their travel. */
+.stacked-panels { position: relative; overflow: visible; }
+.panel-marker {
+  display: block;
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+.panel-hero { --panel-fill: var(--panel-hero); z-index: 1; }
+.panel-projects { --panel-fill: var(--panel-projects); z-index: 2; }
+.panel-skills { --panel-fill: var(--panel-skills); z-index: 3; }
+.panel-profile { --panel-fill: var(--panel-profile); z-index: 4; }
+.panel-contact { --panel-fill: var(--panel-contact); z-index: 5; }
+.stacked-panel {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  /* Clip decorations on the panel itself, never on a sticky ancestor. */
+  overflow: clip;
+  background-color: var(--panel-fill);
+  background-image: linear-gradient(var(--panel-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--panel-grid) 1px, transparent 1px);
+  background-size: clamp(62px, 5vw, 88px) clamp(62px, 5vw, 88px);
+  background-position: center top;
+  box-shadow: 0 -12px 24px -22px rgb(0 0 0 / 45%);
+}
+.panel-content { position: relative; max-width: 1280px; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .panel-content { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .panel-content { padding-inline: 2rem; } }
+
+/* A panel of height H pins at min(0, V - H). Its successor starts at
+   its natural document position, so it enters only once the outgoing panel's
+   bottom is readable. CSS keeps the outgoing position constant throughout
+   the next viewport of scroll. svh avoids jumps when mobile browser bars move. */
+@supports (position: sticky) and (overflow: clip) and (height: 100svh) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stacked-panels[data-stacking="ready"] > .stacked-panel {
+      position: sticky;
+      top: min(0px, calc(100svh - var(--panel-height)));
+    }
+    /* Natural height can exceed the viewport; never constrain or crop content.
+       The Hero retains its own existing header + hero sizing rules. */
+    .stacked-panels[data-stacking="ready"] > .stacked-panel:not(.panel-hero) {
+      min-height: 100svh;
+    }
+    /* Allow complete coverage at the document end, even with collapsed bars. */
+    .stacked-panels[data-stacking="ready"] > .panel-contact { min-height: 100dvh; }
+    .stacked-panels[data-stacking="ready"] > .stacked-panel[data-covered] {
+      position: relative;
+      top: auto;
+    }
+    /* Keep native focus scrolling and Shift+Tab able to reveal any panel.
+       This changes only positioning, not heights or document scroll offsets. */
+    .stacked-panels[data-stacking="ready"]:has(:focus-visible) > .stacked-panel {
+      position: relative;
+      top: auto;
+    }
+  }
+}
+
+/* Background ownership moves to the panel; retain the existing illustration masks. */
+.stacked-panels .hero-section,
+.stacked-panels .panel-hero .site-header.theme-nav,
+.stacked-panels .projects-backdrop,
+.stacked-panels .about-backdrop,
+.stacked-panels .contact-backdrop,
+.stacked-panels .constellation-backdrop { background: transparent; }
+.stacked-panels .hero-backdrop::before,
+.stacked-panels .projects-backdrop::after,
+.stacked-panels .constellation-atlas::before { content: none; }
+.stacked-panels .about-backdrop,
+.stacked-panels .contact-backdrop,
+.stacked-panels .constellation-backdrop { top: 0; bottom: 0; mask-image: none; }
+.stacked-panels footer > div { border-top: 0; }
+.stacked-panels :is(#top, #projets, #stack, #profil, #parcours, #contact) { scroll-margin-top: 6rem; }
+@media print {
+  .stacked-panels .stacked-panel { position: relative !important; top: auto !important; }
 }

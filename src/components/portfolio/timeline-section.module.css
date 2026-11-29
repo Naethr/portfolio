@@ -19,15 +19,12 @@
 .backdrop {
   position: absolute;
   z-index: -1;
-  inset: -3rem auto -3rem 50%;
+  inset: 0 auto 0 50%;
   width: 100vw;
   transform: translateX(-50%);
   pointer-events: none;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 36%, rgba(74, 139, 130, 0.24), transparent 64%),
-    linear-gradient(155deg, #0c282c 12%, #153b3c 49%, #0a222a 90%);
-  mask-image: linear-gradient(180deg, transparent, #000 17%, #000 80%, transparent);
+  /* The shared profile panel owns the opaque background. */
 }
 
 .landscape {
@@ -53,7 +50,7 @@
 .heading { max-width: 37rem; }
 .title {
   color: var(--timeline-ink);
-  font-family: var(--font-marcellus), Georgia, serif;
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
   font-size: clamp(2.6rem, 5vw, 4.4rem);
   line-height: 1.08;
   font-weight: 400;
@@ -167,7 +164,7 @@
 .milestone:hover .orb::before { border-color: #f0d8a0; box-shadow: 0 0 0 5px rgba(182, 167, 121, 0.09), 0 0 28px rgba(195, 194, 140, 0.37); }
 .period { margin: 0 0 0.7rem; color: var(--timeline-brass); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.025em; line-height: 1.5; }
 .periodDot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--timeline-brass); vertical-align: middle; }
-.milestoneTitle { max-width: 21ch; margin: 0 auto; font-family: var(--font-marcellus), Georgia, serif; color: var(--timeline-ink); font-size: 1.55rem; font-weight: 400; line-height: 1.25; text-wrap: balance; }
+.milestoneTitle { max-width: 21ch; margin: 0 auto; font-family: var(--font-space-grotesk), Arial, sans-serif; color: var(--timeline-ink); font-size: 1.55rem; font-weight: 400; line-height: 1.25; text-wrap: balance; }
 .description { margin: 1rem auto 0; max-width: 31ch; color: var(--timeline-copy); font-size: 0.88rem; line-height: 1.8; }
 .logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 1.4rem auto 0; max-width: 15rem; }
 .logo { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; }
@@ -184,9 +181,6 @@
   --timeline-css: #663399;
   --timeline-control: rgba(230, 241, 230, 0.65);
   --timeline-edge: rgba(113, 88, 43, 0.5);
-}
-:global(:root[data-theme="light"]) .backdrop {
-  background: radial-gradient(ellipse at 48% 36%, rgba(115, 165, 148, 0.2), transparent 64%), linear-gradient(155deg, #e1ece4 12%, #c9dfd6 49%, #d9e7e1 90%);
 }
 :global(:root[data-theme="light"]) .landscape { opacity: 0.16; mix-blend-mode: multiply; }
 :global(:root[data-theme="light"]) .sequence::before { background: linear-gradient(180deg, #a28750, #71552e); }

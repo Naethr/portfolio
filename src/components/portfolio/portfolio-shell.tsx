@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 
 import {
   translations,
@@ -8,7 +8,6 @@ import {
 } from "@/data/translations";
 
 import { PortfolioPage } from "./portfolio-page";
-import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 export type Theme = "dark" | "light";
@@ -23,7 +22,19 @@ function applyTheme(theme: Theme) {
 export function PortfolioShell() {
   const [language, setLanguage] = useState<Language>("fr");
   const [theme, setTheme] = useState<Theme>("dark");
+  const [Diagnostics, setDiagnostics] = useState<ComponentType | null>(null);
   const copy = translations[language];
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "development") {
+      if (new URLSearchParams(window.location.search).get("debugReveal") !== "1") return;
+      let active = true;
+      void import("../ui/reveal-diagnostics").then((module) => {
+        if (active) setDiagnostics(() => module.default);
+      });
+      return () => { active = false; };
+    }
+  }, []);
 
   useEffect(() => {
     const initialTheme =
@@ -90,16 +101,15 @@ export function PortfolioShell() {
   return (
     <div className="relative min-h-screen">
       <div className="relative z-10 flex min-h-screen flex-col">
-        <SiteHeader
+        <PortfolioPage copy={copy} language={language} header={<SiteHeader
           copy={copy.header}
           links={copy.navigationLinks}
           mobileCopy={copy.mobileNav}
           onToggleLanguage={toggleLanguage}
           onToggleTheme={toggleTheme}
           theme={theme}
-        />
-        <PortfolioPage copy={copy} language={language} />
-        <SiteFooter copy={copy.footer} />
+        />} />
+        {Diagnostics && <Diagnostics />}
       </div>
     </div>
   );

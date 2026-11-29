@@ -87,7 +87,7 @@ export function MobileNav({
   const ThemeIcon = theme === "dark" ? SunIcon : MoonIcon;
 
   return (
-    <div className="relative lg:hidden">
+    <div className="relative xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -152,7 +152,7 @@ export function MobileNav({
                         type="button"
                         aria-label={languageSwitchAriaLabel}
                         onClick={onToggleLanguage}
-                        className="theme-control inline-flex h-12 min-w-12 items-center justify-center rounded-full border px-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(127,169,155,0.72)] active:scale-[0.98]"
+                        className="theme-control inline-flex h-12 min-w-12 items-center justify-center rounded-full border px-3 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(127,169,155,0.72)] active:scale-[0.98]"
                       >
                         {languageSwitchText}
                       </button>
