@@ -12,7 +12,8 @@ import type { Language, PortfolioTranslations } from "@/data/translations";
 
 import { SectionReveal } from "../ui/section-reveal";
 import { HeroSection } from "./hero-section";
-import { ProjectCard } from "./project-showcase";
+import { ProjectCollections } from "./project-collections";
+import { ProjectCircuits } from "./project-circuits";
 import { StackConstellation } from "./stack-constellation";
 import { TimelineSection } from "./timeline-section";
 
@@ -90,16 +91,16 @@ function ProjectsSection({
   language: Language;
 }) {
   return (
-    <section id="projets" className="projects-section relative isolate py-20 sm:py-24 lg:py-28">
+    <section id="projets" aria-labelledby="projects-title" className="projects-section relative isolate py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="projects-backdrop pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
-        <div className="projects-mist" />
-        <div className="projects-haze" />
-        <div className="projects-lower-mist" />
+        <Image src="/images/tech-brass/projects-left (4).webp" alt="" width={309} height={647} sizes="(max-width: 767px) 140px, 260px" className="projects-brass projects-brass-left" />
+        <Image src="/images/tech-brass/projects-right (4).webp" alt="" width={286} height={648} sizes="260px" className="projects-brass projects-brass-right" />
+        <ProjectCircuits />
       </div>
 
       <SectionReveal className="relative z-10">
         <div className="max-w-3xl">
-          <h2 className="reveal-item reveal-title theme-text-primary text-[clamp(2.5rem,5vw,4.6rem)] font-normal leading-[1.08] [overflow-wrap:anywhere]">
+          <h2 id="projects-title" className="reveal-item reveal-title theme-text-primary text-[clamp(2.5rem,5vw,4.6rem)] font-normal leading-[1.08] [overflow-wrap:anywhere]">
             <span className="reveal-title-content">{copy.title}</span>
           </h2>
           <p className="reveal-item theme-text-secondary mt-5 max-w-[60ch] text-base leading-relaxed sm:text-lg">
@@ -107,16 +108,7 @@ function ProjectsSection({
           </p>
         </div>
 
-        <div className="project-grid mt-12 grid gap-5 sm:mt-14 sm:gap-6">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              copy={projectShowcaseCopy}
-              language={language}
-            />
-          ))}
-        </div>
+        <ProjectCollections projects={projects} copy={projectShowcaseCopy} language={language} />
       </SectionReveal>
     </section>
   );

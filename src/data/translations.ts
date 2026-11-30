@@ -76,6 +76,11 @@ export type PortfolioTranslations = {
     description: string;
   };
   projectShowcase: {
+    detailsLabel: string;
+    closeDetailsLabel: string;
+    previousLabel: string;
+    nextLabel: string;
+    collectionHint: string;
     technologyLabel: string;
     codeLinkLabel: string;
     liveLinkLabel: string;
@@ -517,10 +522,15 @@ export const translations = {
         "Des applications et des sites conçus avec attention, de l’interface à la logique métier.",
     },
     projectShowcase: {
+      detailsLabel: "Voir les détails",
+      closeDetailsLabel: "Fermer la fiche",
+      previousLabel: "Projets précédents",
+      nextLabel: "Projets suivants",
+      collectionHint: "Faites défiler ou utilisez les flèches du clavier.",
       technologyLabel: "Technologies",
       codeLinkLabel: "Voir sur GitHub",
       liveLinkLabel: "Voir le site",
-      openScreenshotLabel: "Ouvrir la capture",
+      openScreenshotLabel: "Agrandir la capture",
       screenshotDialogLabel: "Capture agrandie",
       closeScreenshotLabel: "Fermer la capture",
       comingSoonLabel: "Lien à venir",
@@ -621,10 +631,15 @@ export const translations = {
         "Applications and websites built with care, from interface to business logic.",
     },
     projectShowcase: {
+      detailsLabel: "View details",
+      closeDetailsLabel: "Close details",
+      previousLabel: "Previous projects",
+      nextLabel: "Next projects",
+      collectionHint: "Scroll or use the arrow keys.",
       technologyLabel: "Technologies",
       codeLinkLabel: "View on GitHub",
       liveLinkLabel: "View website",
-      openScreenshotLabel: "Open screenshot",
+      openScreenshotLabel: "Enlarge screenshot",
       screenshotDialogLabel: "Enlarged screenshot",
       closeScreenshotLabel: "Close screenshot",
       comingSoonLabel: "Coming soon",
