@@ -63,7 +63,7 @@ function readSnapshot() {
     detached: records.length - connected.length,
     untracked: Array.from(document.querySelectorAll<HTMLElement>("main .reveal-item")).filter((element) => !state?.records.has(element)).length,
     lastDetails,
-    captures: records.filter((record) => record.frames.before && record.element.matches(".reveal-title, .project-card")).map((record) => ({
+    captures: records.filter((record) => record.frames.before && record.element.matches(".reveal-title, .project-explorer")).map((record) => ({
       label: revealDebugLabel(record.element),
       values: [frameText("AVANT (pending)", record.frames.before), frameText("DÉPART (visible)", record.frames.start), frameText("PENDANT (CSS actif)", record.frames.during), frameText("APRÈS (fin CSS ou repos)", record.frames.after)].join("\n\n"),
     })),

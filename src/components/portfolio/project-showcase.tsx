@@ -8,7 +8,7 @@ import { siRubyonrails, siReact, siNextdotjs, siTypescript, siTailwindcss, siPos
 import type { Project } from "@/data/portfolio";
 import type { Language, PortfolioTranslations } from "@/data/translations";
 
-type ProjectCardProps = {
+type ProjectPresentationProps = {
   project: Project;
   copy: PortfolioTranslations["projectShowcase"];
   language: Language;
@@ -27,7 +27,7 @@ function containDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
   }
 }
 
-function ProjectVisual({ project }: { project: Project }) {
+export function ProjectVisual({ project }: { project: Project }) {
   return (
     <div className={`project-visual project-visual-${project.placeholder ?? "portfolio"}`}>
       <div aria-hidden="true" className="project-visual-art">
@@ -38,7 +38,7 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
-function ProjectScreenshot({ project, screenshot, copy, language }: ProjectCardProps & { screenshot: NonNullable<Project["screenshot"]> }) {
+function ProjectScreenshot({ project, screenshot, copy, language }: ProjectPresentationProps & { screenshot: NonNullable<Project["screenshot"]> }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
@@ -81,7 +81,7 @@ function ProjectScreenshot({ project, screenshot, copy, language }: ProjectCardP
           alt={screenshot.alt[language]}
           width={screenshot.width}
           height={screenshot.height}
-          sizes="(min-width: 1280px) 596px, (min-width: 768px) 46vw, calc(100vw - 5.5rem)"
+          sizes="(min-width: 1280px) 736px, (min-width: 960px) calc(63vw - 4rem), calc(100vw - 2rem)"
           className="project-media-image"
         />
       </button>
@@ -117,23 +117,22 @@ function ProjectScreenshot({ project, screenshot, copy, language }: ProjectCardP
   );
 }
 
-export function ProjectCard({ project, copy, language }: ProjectCardProps) {
+export function ProjectPresentation({ project, copy, language }: ProjectPresentationProps) {
   const titleId = `project-${project.slug}-title`;
 
   return (
     <article
       aria-labelledby={titleId}
-      className="project-card reveal-item group relative flex min-w-0 flex-col overflow-hidden border"
+      className="project-presentation relative flex min-w-0 flex-col"
     >
-      <span aria-hidden="true" className="project-card-corner" />
       {project.screenshot ? (
         <ProjectScreenshot project={project} screenshot={project.screenshot} copy={copy} language={language} />
       ) : (
         <div className="project-media relative overflow-hidden"><ProjectVisual project={project} /></div>
       )}
-      <div className="project-card-body flex flex-1 flex-col px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
+      <div className="project-presentation-body flex flex-1 flex-col">
         <div className="flex flex-col items-start gap-3">
-          <h4 id={titleId} className="project-card-title text-[clamp(1.7rem,2.2vw,2.05rem)] leading-[1.12]">
+          <h4 id={titleId} className="project-title text-[clamp(1.7rem,2.2vw,2.05rem)] leading-[1.12]">
             {project.name}
           </h4>
           <span className="project-category rounded-full border px-2.5 py-1 text-[0.66rem] font-medium leading-tight">
@@ -142,7 +141,7 @@ export function ProjectCard({ project, copy, language }: ProjectCardProps) {
         </div>
         <p className="project-description mt-4 text-sm leading-[1.65]">{project.description[language]}</p>
         <ProjectTechnologies project={project} copy={copy} />
-        <div className="project-card-actions mt-auto flex flex-wrap items-center gap-2 pt-6">
+        <div className="project-presentation-actions mt-auto flex flex-wrap items-center gap-2 pt-6">
           <ProjectDetails project={project} copy={copy} language={language} />
           <ProjectLinks project={project} copy={copy} />
         </div>
@@ -158,7 +157,7 @@ const technologyIcons: Record<string, SimpleIcon> = {
   JavaScript: siJavascript, "Express.js": siExpress, Vite: siVite, Stimulus: siStimulus,
 };
 
-function ProjectTechnologies({ project, copy }: Pick<ProjectCardProps, "project" | "copy">) {
+function ProjectTechnologies({ project, copy }: Pick<ProjectPresentationProps, "project" | "copy">) {
   return <ul className="project-technologies mt-5 flex flex-wrap gap-2" aria-label={copy.technologyLabel}>
     {project.technologies.map(technology => {
       const icon = technologyIcons[technology];
@@ -170,7 +169,7 @@ function ProjectTechnologies({ project, copy }: Pick<ProjectCardProps, "project"
   </ul>;
 }
 
-function ProjectLinks({ project, copy }: Pick<ProjectCardProps, "project" | "copy">) {
+function ProjectLinks({ project, copy }: Pick<ProjectPresentationProps, "project" | "copy">) {
   return (project.liveUrl || project.githubUrl || project.comingSoon) ? (
           <div className="project-links flex flex-wrap gap-2">
             {project.liveUrl && (
@@ -194,7 +193,7 @@ function ProjectLinks({ project, copy }: Pick<ProjectCardProps, "project" | "cop
 
 // Defer pointer focus to showModal: focusing a trigger first can release sticky
 // panels between pointerdown and click when switching from keyboard navigation.
-function ProjectDetails({ project, copy, language }: ProjectCardProps) {
+function ProjectDetails({ project, copy, language }: ProjectPresentationProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = `project-${project.slug}-details`;
@@ -205,7 +204,7 @@ function ProjectDetails({ project, copy, language }: ProjectCardProps) {
     <dialog ref={dialog} onKeyDown={containDialogFocus} className="project-detail-dialog" aria-labelledby={titleId} onClose={() => trigger.current?.focus({ preventScroll: true })} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className="project-detail-panel">
         <div className="project-detail-header">
-          <h2 id={titleId} className="project-card-title">{project.name}</h2>
+          <h2 id={titleId} className="project-title">{project.name}</h2>
           <button type="button" className="project-dialog-close" aria-label={copy.closeDetailsLabel} onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true" /></button>
         </div>
         {project.screenshot && <Image src={project.screenshot.src} alt={project.screenshot.alt[language]} width={project.screenshot.width} height={project.screenshot.height} sizes="(min-width: 900px) 800px, 94vw" className="project-detail-image" />}

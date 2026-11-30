@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import { Fragment, useState, useSyncExternalStore, type CSSProperties } from "react";
+import Image from "next/image";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { projectCollections, type Project } from "@/data/portfolio";
 import type { Language, PortfolioTranslations } from "@/data/translations";
-import { ProjectCard } from "./project-showcase";
+import { ProjectPresentation, ProjectVisual } from "./project-showcase";
 
 type Props = {
   projects: Project[];
@@ -12,101 +13,70 @@ type Props = {
   language: Language;
 };
 
-function ProjectCollection({ collection, index, projects, copy, language }: Props & {
-  collection: (typeof projectCollections)[number];
-  index: number;
-}) {
-  const viewport = useRef<HTMLDivElement>(null);
-  const [navigation, setNavigation] = useState({ overflow: false, previous: false, next: false, first: 1, last: 1 });
-  const id = `projects-${collection.id}`;
-
-  useEffect(() => {
-    const element = viewport.current;
-    if (!element) return;
-    function measure() {
-      const element = viewport.current!;
-      const cards = Array.from(element.children) as HTMLElement[];
-      const viewportRect = element.getBoundingClientRect();
-      const visible = cards.flatMap((card, index) => {
-        const rect = card.getBoundingClientRect();
-        return Math.min(rect.right, viewportRect.right) - Math.max(rect.left, viewportRect.left) > rect.width / 2 ? [index + 1] : [];
-      });
-      const remaining = element.scrollWidth - element.clientWidth - element.scrollLeft;
-      const next = {
-        overflow: element.scrollWidth > element.clientWidth + 2,
-        previous: element.scrollLeft > 2,
-        next: remaining > 2,
-        first: visible[0] ?? 1,
-        last: visible.at(-1) ?? 1,
-      };
-      setNavigation(current => Object.keys(next).every(key => current[key as keyof typeof current] === next[key as keyof typeof next]) ? current : next);
-    }
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    for (const card of element.children) observer.observe(card);
-    element.addEventListener("scroll", measure, { passive: true });
-    return () => { observer.disconnect(); element.removeEventListener("scroll", measure); };
-  }, [projects.length]);
-
-  function navigate(direction: number | "start" | "end") {
-    const element = viewport.current;
-    if (!element) return;
-    const card = element.firstElementChild as HTMLElement | null;
-    const step = (card?.offsetWidth ?? element.clientWidth) + parseFloat(getComputedStyle(element).columnGap || "0");
-    const left = direction === "start" ? 0 : direction === "end" ? element.scrollWidth : element.scrollLeft + direction * step;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollTo({ left, behavior: reducedMotion ? "instant" : "smooth" });
-  }
-
-  return (
-    <section className="project-collection" data-peek={projects.length > 2} aria-labelledby={`${id}-title`}>
-      <div className="project-collection-header reveal-item">
-        <div className="project-collection-heading">
-          <span className="project-collection-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-          <h3 id={`${id}-title`}>{collection.title[language]}</h3>
-          <span className="project-collection-count" aria-hidden="true">{String(projects.length).padStart(2, "0")}</span>
-        </div>
-        {navigation.overflow && (
-          <div className="project-navigation">
-            <div className="project-navigation-status">
-              <span className="project-navigation-position" aria-live="polite" aria-atomic="true">{navigation.first === navigation.last ? navigation.first : `${navigation.first}–${navigation.last}`} / {projects.length}</span>
-              <span className="project-navigation-progress" aria-hidden="true">
-                {projects.map((project, index) => <span key={project.slug} data-visible={index + 1 >= navigation.first && index + 1 <= navigation.last} />)}
-              </span>
-            </div>
-            <button type="button" aria-label={`${copy.previousLabel} · ${collection.title[language]}`} aria-controls={id} aria-disabled={!navigation.previous} onClick={() => navigation.previous && navigate(-1)}><ArrowLeft size={20} aria-hidden="true" /></button>
-            <button type="button" className="project-navigation-next" aria-label={`${copy.nextLabel} · ${collection.title[language]}`} aria-controls={id} aria-disabled={!navigation.next} onClick={() => navigation.next && navigate(1)}><ArrowRight size={20} aria-hidden="true" /></button>
-          </div>
-        )}
-      </div>
-      <p id={`${id}-hint`} className="sr-only">{copy.collectionHint}</p>
-      <div
-        ref={viewport}
-        id={id}
-        className="project-collection-track"
-        role="region"
-        aria-labelledby={`${id}-title`}
-        aria-describedby={navigation.overflow ? `${id}-hint` : undefined}
-        tabIndex={navigation.overflow ? 0 : undefined}
-        onKeyDown={event => {
-          if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;
-          const direction = { ArrowLeft: -1, ArrowRight: 1, Home: "start", End: "end" }[event.key];
-          if (direction !== undefined) {
-            event.preventDefault();
-            navigate(direction as number | "start" | "end");
-          }
-        }}
-      >
-        {projects.map(project => <ProjectCard key={project.slug} project={project} copy={copy} language={language} />)}
-      </div>
-    </section>
-  );
+const compactQuery = "(max-width: 959px)";
+function subscribeLayout(callback: () => void) {
+  const query = window.matchMedia(compactQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
 }
 
-export function ProjectCollections(props: Props) {
-  return <div className="project-collections">{projectCollections.map((collection, index) => {
-    const projects = props.projects.filter(project => project.collection === collection.id);
-    return projects.length ? <ProjectCollection key={collection.id} {...props} collection={collection} index={index} projects={projects} /> : null;
-  })}</div>;
+export function ProjectCollections({ projects, copy, language }: Props) {
+  const compact = useSyncExternalStore(subscribeLayout, () => window.matchMedia(compactQuery).matches, () => false);
+  const [selected, setSelected] = useState<string | null>("snipstack");
+  const [lastSelected, setLastSelected] = useState("snipstack");
+  const collections = projectCollections.map(collection => ({
+    ...collection, projects: projects.filter(project => project.collection === collection.id),
+  })).filter(collection => collection.projects.length);
+
+  return (
+    <div className="project-explorer reveal-item"
+      style={{ "--index-rows": projects.length + collections.length } as CSSProperties}>
+      {collections.map((collection, index) => (
+        <Fragment key={collection.id}>
+          <h3 className="project-index-heading" id={`projects-${collection.id}-title`}>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            {collection.title[language]}
+          </h3>
+          {collection.projects.map(project => {
+            const active = (compact ? selected : selected ?? lastSelected) === project.slug;
+            const thumbnail = project.thumbnail ?? project.screenshot;
+            const id = `project-${project.slug}`;
+            return <Fragment key={project.slug}>
+              <button type="button" id={`${id}-select`} className="project-index-entry"
+                data-active={active} aria-expanded={active}
+                aria-controls={`${id}-presentation`}
+                aria-labelledby={`${id}-name`} aria-describedby={`${id}-tagline`}
+                onPointerDown={event => { if (event.button === 0) event.preventDefault(); }}
+                onClick={() => {
+                  setSelected(compact && selected === project.slug ? null : project.slug);
+                  setLastSelected(project.slug);
+                }}
+                onKeyDown={event => {
+                  const controls = Array.from(event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>(".project-index-entry"));
+                  const current = controls.indexOf(event.currentTarget);
+                  const target = { ArrowDown: (current + 1) % controls.length, ArrowUp: (current - 1 + controls.length) % controls.length, Home: 0, End: controls.length - 1 }[event.key];
+                  if (target !== undefined) { event.preventDefault(); controls[target].focus(); }
+                }}>
+                <span className="project-index-thumbnail" aria-hidden="true">
+                  {thumbnail ? <Image src={thumbnail.src} alt=""
+                    width={thumbnail.width} height={thumbnail.height}
+                    sizes="(min-width: 1200px) 104px, (min-width: 960px) 80px, (max-width: 359px) 72px, 88px" />
+                    : <ProjectVisual project={project} />}
+                </span>
+                <span className="project-index-copy">
+                  <span id={`${id}-name`} className="project-index-name">{project.name}</span>
+                  <span id={`${id}-tagline`} className="project-index-tagline">{project.tagline[language]}</span>
+                </span>
+                <ArrowUpRight className="project-index-marker" size={18} aria-hidden="true" />
+              </button>
+              <div id={`${id}-presentation`} className="project-explorer-panel" data-active={active}
+                role="region" aria-labelledby={`${id}-select`} inert={!active}>
+                <ProjectPresentation project={project} copy={copy} language={language} />
+              </div>
+            </Fragment>;
+          })}
+        </Fragment>
+      ))}
+    </div>
+  );
 }

@@ -93,8 +93,6 @@ function ProjectsSection({
   return (
     <section id="projets" aria-labelledby="projects-title" className="projects-section relative isolate py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="projects-backdrop pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
-        <Image src="/images/tech-brass/projects-left (4).webp" alt="" width={309} height={647} sizes="(max-width: 767px) 140px, 260px" className="projects-brass projects-brass-left" />
-        <Image src="/images/tech-brass/projects-right (4).webp" alt="" width={286} height={648} sizes="260px" className="projects-brass projects-brass-right" />
         <ProjectCircuits />
       </div>
 

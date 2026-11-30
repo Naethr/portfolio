@@ -78,9 +78,6 @@ export type PortfolioTranslations = {
   projectShowcase: {
     detailsLabel: string;
     closeDetailsLabel: string;
-    previousLabel: string;
-    nextLabel: string;
-    collectionHint: string;
     technologyLabel: string;
     codeLinkLabel: string;
     liveLinkLabel: string;
@@ -524,9 +521,6 @@ export const translations = {
     projectShowcase: {
       detailsLabel: "Voir les détails",
       closeDetailsLabel: "Fermer la fiche",
-      previousLabel: "Projets précédents",
-      nextLabel: "Projets suivants",
-      collectionHint: "Faites défiler ou utilisez les flèches du clavier.",
       technologyLabel: "Technologies",
       codeLinkLabel: "Voir sur GitHub",
       liveLinkLabel: "Voir le site",
@@ -633,9 +627,6 @@ export const translations = {
     projectShowcase: {
       detailsLabel: "View details",
       closeDetailsLabel: "Close details",
-      previousLabel: "Previous projects",
-      nextLabel: "Next projects",
-      collectionHint: "Scroll or use the arrow keys.",
       technologyLabel: "Technologies",
       codeLinkLabel: "View on GitHub",
       liveLinkLabel: "View website",

@@ -13,10 +13,12 @@ export type Project = {
   details?: { fr: string; en: string };
   slug: string;
   name: string;
+  tagline: { fr: string; en: string };
   category: { fr: string; en: string };
   description: { fr: string; en: string };
   technologies: string[];
   screenshot?: { src: string; width: number; height: number; alt: { fr: string; en: string } };
+  thumbnail?: { src: string; width: number; height: number };
   placeholder?: "portfolio" | "code" | "editorial";
   githubUrl?: string;
   liveUrl?: string;
@@ -63,6 +65,7 @@ export const projects: Project[] = [
     slug: "snipstack",
     collection: "personal",
     name: "SnipStack",
+    tagline: { fr: "Organiser et retrouver ses extraits de code.", en: "Organize and find your code snippets." },
     category: { fr: "Outil de développement", en: "Developer tool" },
     description: {
       fr: "Application de gestion de snippets permettant d’organiser et de retrouver des extraits de code.",
@@ -84,6 +87,7 @@ export const projects: Project[] = [
     slug: "sokwak.com",
     collection: "personal",
     name: "Sokwak AI",
+    tagline: { fr: "Explorer un assistant pour apprendre à raisonner en code.", en: "Explore an assistant for learning to reason through code." },
     category: { fr: "Application pédagogique", en: "Learning application" },
     description: {
       fr: "Prototype d’interface pour un assistant pédagogique visant à guider le raisonnement plutôt qu’à fournir la solution.",
@@ -105,6 +109,7 @@ export const projects: Project[] = [
     slug: "portfolio-l-huguin",
     collection: "external",
     name: "Portfolio L. Huguin",
+    tagline: { fr: "Mettre en valeur le travail d’une graphiste.", en: "Showcase a graphic designer’s work." },
     category: { fr: "Site vitrine / Portfolio", en: "Showcase / Portfolio" },
     description: {
       fr: "Portfolio personnel destiné à présenter des projets de graphisme et de communication, avec une gestion des contenus via une interface d’administration.",
@@ -126,6 +131,7 @@ export const projects: Project[] = [
     slug: "questonaut",
     collection: "personal",
     name: "Questonaut",
+    tagline: { fr: "Suivre ses habitudes et atteindre ses objectifs.", en: "Build habits and work toward your goals." },
     category: { fr: "Suivi d’habitudes", en: "Habit tracker" },
     description: {
       fr: "Un tracker d’habitudes gamifié pour rendre ludique le fait de se tenir à ses objectifs quotidiens.",
@@ -147,6 +153,8 @@ export const projects: Project[] = [
     slug: "portfolio",
     collection: "personal",
     name: "Portfolio",
+    tagline: { fr: "Découvrir mon univers de développeur.", en: "Discover my world as a developer." },
+    thumbnail: { src: "/images/portfolio-index.jpg", width: 1440, height: 1000 },
     category: { fr: "Portfolio personnel", en: "Personal portfolio" },
     description: {
       fr: "Le portfolio que vous consultez actuellement.",
@@ -160,6 +168,7 @@ export const projects: Project[] = [
     slug: "seos-france",
     collection: "external",
     name: "SEOS France",
+    tagline: { fr: "Partager ses savoir-faire et s’entraider.", en: "Share your skills and help each other." },
     category: { fr: "Projet collaboratif · Fin de stage", en: "Collaborative project · End of internship" },
     description: {
       fr: "Refonte collaborative de SEOS, une plateforme d’échange de services gratuits, de partage de savoir-faire et d’entraide.",
