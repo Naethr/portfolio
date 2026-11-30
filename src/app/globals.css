@@ -438,52 +438,51 @@ p {
   :root { --site-header-height: 5.5rem; }
 }
 
-/* Decorative WebPs retain their native ratio so the short pulses stay on a rail. */
+/* V2 PNGs retain native alpha and proportions inside the existing decoration boxes. */
 .hero-circuits {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  mask-image: linear-gradient(#000 65%, transparent 100%);
 }
 .hero-circuit {
   position: absolute;
-  width: clamp(11rem, 24vw, 26rem);
-  aspect-ratio: 620 / 1380;
-  background-size: 100% 100%;
+  width: clamp(18rem, 34vw, 38rem);
+  aspect-ratio: 941 / 1672;
+  background-size: contain;
   background-repeat: no-repeat;
-  opacity: var(--circuit-opacity, 0.68);
-  mask-image: linear-gradient(var(--circuit-mask-direction), transparent, #000 12%, #000 48%, transparent 94%),
-    linear-gradient(transparent, #000 10%, #000 78%, transparent);
-  mask-composite: intersect;
+  opacity: var(--circuit-opacity, 0.43);
 }
 .hero-circuit-left {
-  --circuit-mask-direction: 90deg;
   --circuit-entry: -10px;
-  left: -1.5%;
-  top: 2%;
-  background-image: url("/images/hero/hero-circuits-left.webp");
+  left: -1rem;
+  top: -2%;
+  background-image: url("/images/hero/hero-left-v2.png");
 }
 .hero-circuit-right {
-  --circuit-mask-direction: 270deg;
   --circuit-entry: 10px;
-  right: -2%;
-  top: -6%;
-  background-image: url("/images/hero/hero-circuits-right.webp");
+  right: -1rem;
+  top: -2%;
+  background-image: url("/images/hero/hero-right-v2.png");
 }
-:root[data-theme="light"] .hero-circuit { --circuit-opacity: 0.38; }
-.hero-circuit::after {
-  content: "";
+:root[data-theme="light"] .hero-circuit { --circuit-opacity: 0.33; }
+.hero-circuit-signal {
   position: absolute;
-  height: 2px;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent, #bda67a 45%, #eed8a8 65%, transparent);
-  border-radius: 50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #eed8a8;
+  stroke-width: 4;
+  stroke-linecap: round;
 }
-/* Hand-placed on the straight brass rails at y=463 and y=255 in the sources. */
-.hero-circuit-left::after { left: 25.5%; top: 33.55%; width: 4%; }
-.hero-circuit-right::after { left: 49%; top: 18.48%; width: 5%; }
+.hero-circuit-signal path {
+  opacity: 0;
+  stroke-dasharray: 0.025 1;
+  stroke-dashoffset: 0.025;
+}
+:root[data-theme="light"] .hero-circuit-signal { stroke: #8b703f; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-section[data-circuits-ready] .hero-circuit {
     animation: hero-circuit-reveal 1000ms ease-out both;
@@ -492,36 +491,23 @@ p {
   .hero-section[data-circuits-ready] .hero-circuit-right {
     animation-delay: calc(350ms + var(--circuit-clock, 0ms));
   }
-  .hero-section[data-circuits-ready] .hero-circuit::after {
-    animation: hero-circuit-pulse 1400ms ease-in-out both;
-    animation-delay: calc(5600ms + var(--circuit-clock, 0ms));
-  }
-  .hero-section[data-circuits-ready] .hero-circuit-right::after {
-    animation-delay: calc(7600ms + var(--circuit-clock, 0ms));
-  }
 }
 @keyframes hero-circuit-reveal {
   from { opacity: 0; transform: translateX(var(--circuit-entry)); }
-  to { opacity: var(--circuit-opacity, 0.68); transform: translateX(0); }
-}
-@keyframes hero-circuit-pulse {
-  0% { opacity: 0; transform: translateX(0); }
-  25% { opacity: 0.85; }
-  75% { opacity: 0.6; }
-  100% { opacity: 0; transform: translateX(170%); }
+  to { opacity: var(--circuit-opacity, 0.43); transform: translateX(0); }
 }
 @media (max-width: 767px) {
   .hero-circuit-left {
-    width: 7rem;
-    left: -1.5rem;
-    top: -2rem;
-    --circuit-opacity: 0.4;
-    mask-image: linear-gradient(90deg, #000, transparent 85%),
-      linear-gradient(#000, transparent 65%);
+    width: clamp(11rem, 34vw, 16rem);
+    left: -3rem;
+    top: 0;
+    --circuit-opacity: 0.33;
   }
   .hero-circuit-right { display: none; }
-  .hero-circuit::after { display: none; }
-  :root[data-theme="light"] .hero-circuit { --circuit-opacity: 0.22; }
+  :root[data-theme="light"] .hero-circuit { --circuit-opacity: 0.275; }
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .hero-circuit-signal { display: none; }
 }
 
 .hero-backdrop {
@@ -567,7 +553,10 @@ p {
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.055em;
-  text-shadow: 0 2px 24px rgb(189 166 122 / 8%);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 24%), 0 0 10px rgb(232 227 215 / 10%);
+}
+:root[data-theme="light"] .hero-title {
+  text-shadow: 0 1px 0 rgb(255 255 250 / 55%), 0 1px 2px rgb(23 42 30 / 10%);
 }
 .hero-role {
   font-family: var(--font-space-grotesk), Arial, sans-serif;

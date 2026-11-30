@@ -481,7 +481,7 @@ export const translations = {
       headline: "Théo Villalba",
       role: "Développeur Fullstack & IA",
       introduction:
-        "J'aime coder, expérimenter et donner vie à de nouvelles idées. Bienvenue sur mon site.",
+        "J'aime coder, expérimenter et donner vie à de nouvelles idées.\nBienvenue sur mon site !",
       projectsCta: "Voir les projets",
       contactCta: "Me contacter",
       waypointsLabel: "Accès aux sections",
@@ -585,7 +585,7 @@ export const translations = {
       headline: "Théo Villalba",
       role: "Fullstack & AI Developer",
       introduction:
-        "I enjoy coding, experimenting, and bringing new ideas to life. Welcome to my website.",
+        "I enjoy coding, experimenting, and bringing new ideas to life.\nWelcome to my website!",
       projectsCta: "View projects",
       contactCta: "Contact me",
       waypointsLabel: "Section shortcuts",

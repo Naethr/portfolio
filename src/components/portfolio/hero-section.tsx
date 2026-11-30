@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
 import type { PortfolioTranslations } from "@/data/translations";
+import { HeroCircuits } from "./hero-circuits";
 
 // A document lifetime clock survives rerenders/remounts, but resets on reload.
 let introductionStartedAt: number | undefined;
@@ -14,7 +15,7 @@ function TypedText({ text }: { text: string }) {
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" data-typed-line>
-        {text.split(/(\s+)/).map((word, wordIndex) => (
+        {text.split(/(\s+)/).map((word, wordIndex) => word === "\n" ? <br key={wordIndex} /> : (
           <span className={/\s/.test(word) ? undefined : "hero-word"} key={wordIndex}>
             {Array.from(word).map((character, index) => (
               <span className="hero-character" key={index}>{character}</span>
@@ -79,10 +80,7 @@ export function HeroSection({ copy }: { copy: PortfolioTranslations["hero"] }) {
   return (
     <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="hero-section relative isolate left-1/2 w-screen -translate-x-1/2 overflow-hidden">
       <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="hero-circuits">
-        <div className="hero-circuit hero-circuit-left" />
-        <div className="hero-circuit hero-circuit-right" />
-      </div>
+      <HeroCircuits />
       <div className="hero-inner hero-content">
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-title font-display"><TypedText text={copy.headline} /></h1>
