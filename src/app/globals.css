@@ -550,13 +550,16 @@ p {
   margin: 0;
   color: var(--hero-heading);
   font-size: clamp(2.8rem, 8.7vw, 10rem);
-  font-weight: 400;
+  font-weight: 430;
   line-height: 1.08;
   letter-spacing: -0.055em;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 24%), 0 0 10px rgb(232 227 215 / 10%);
+  text-shadow: 0 0 5px rgb(248 244 232 / 22%), 0 0 14px rgb(232 227 215 / 12%);
 }
 :root[data-theme="light"] .hero-title {
-  text-shadow: 0 1px 0 rgb(255 255 250 / 55%), 0 1px 2px rgb(23 42 30 / 10%);
+  text-shadow: 0 0 5px rgb(255 255 245 / 55%), 0 0 12px rgb(255 255 245 / 25%);
+}
+@media (forced-colors: active) {
+  :root[data-theme] .hero-title { color: CanvasText; text-shadow: none; }
 }
 .hero-role {
   font-family: var(--font-space-grotesk), Arial, sans-serif;
@@ -585,6 +588,9 @@ p {
 .hero-actions { justify-content: center; }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Removing data-writing after the CTA reveal starts the final, static glow. */
+  .hero-title { transition: text-shadow 500ms ease 300ms; }
+  .hero-section[data-writing] .hero-title { text-shadow: none; transition: none; }
   .hero-section[data-writing] .hero-character:not([data-visible]) { visibility: hidden; }
   .hero-section[data-writing] [data-cursor]::after {
     content: "";
