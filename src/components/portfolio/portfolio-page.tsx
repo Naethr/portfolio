@@ -17,6 +17,10 @@ import { ProjectCircuits } from "./project-circuits";
 import { StackConstellation } from "./stack-constellation";
 import { TimelineSection } from "./timeline-section";
 
+import { AboutDetails } from "./about-details";
+import { AboutCircuitBackdrop, AboutCircuits } from "./about-circuits";
+import aboutStyles from "./about-section.module.css";
+
 const aboutPhoto = {
   src: "/images/Portrait.png",
   alt: "Portrait de Théo",
@@ -35,16 +39,20 @@ function AboutIntro({ copy }: { copy: PortfolioTranslations["about"] }) {
             <p className="reveal-item" key={paragraph}>{paragraph}</p>
           ))}
         </div>
+        <AboutDetails questions={copy.questions} />
       </div>
 
-      <div className="about-portrait reveal-item">
-        <Image
-          src={aboutPhoto.src}
-          alt={aboutPhoto.alt}
-          fill
-          sizes="(max-width: 767px) 144px, (max-width: 1023px) 192px, 256px"
-          className="object-cover object-center"
-        />
+      <div className={aboutStyles.portraitFrame}>
+        <AboutCircuits />
+        <div className="about-portrait reveal-item">
+          <Image
+            src={aboutPhoto.src}
+            alt={aboutPhoto.alt}
+            fill
+            sizes="(max-width: 767px) 144px, (max-width: 1023px) 192px, 256px"
+            className="object-cover object-center"
+          />
+        </div>
       </div>
     </div>
   );
@@ -60,12 +68,11 @@ function ProfileSection({
   return (
     <section
       id="profil"
-      className="relative"
+      className={`relative ${aboutStyles.panel}`}
     >
       <div className="about-scene">
-        <div aria-hidden="true" className="about-backdrop pointer-events-none">
-          <Image src="/images/about/jade-cartography.webp" alt="" width={960} height={540} sizes="(max-width: 767px) 416px, (max-width: 1023px) 608px, (max-width: 1181px) 65vw, 768px" className="about-cartography" />
-        </div>
+        <div aria-hidden="true" className="about-backdrop pointer-events-none" />
+        <AboutCircuitBackdrop />
         <SectionReveal><AboutIntro copy={aboutCopy} /></SectionReveal>
       </div>
       <SectionReveal>

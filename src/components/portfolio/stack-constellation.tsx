@@ -26,6 +26,7 @@ import {
 import type { PortfolioTranslations } from "@/data/translations";
 
 import { SectionReveal } from "../ui/section-reveal";
+import { StackCircuits } from "./stack-circuits";
 
 type StackCopy = PortfolioTranslations["stack"];
 type Skill = StackCopy["skills"][number];
@@ -213,7 +214,7 @@ export function StackConstellation({ copy }: { copy: StackCopy }) {
   return (
     <section id="stack" className="constellation-section relative isolate py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="constellation-backdrop pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
-        <div className="constellation-chart" />
+        <StackCircuits />
       </div>
       <SectionReveal>
         <div className="relative max-w-3xl">

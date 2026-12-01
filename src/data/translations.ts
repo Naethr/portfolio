@@ -58,6 +58,7 @@ export type PortfolioTranslations = {
   about: {
     title: string;
     paragraphs: string[];
+    questions: { question: string; answer: string }[];
   };
   timeline: {
     title: string;
@@ -496,9 +497,23 @@ export const translations = {
     about: {
       title: "Derrière l’écran",
       paragraphs: [
-        "Je suis Théo, développeur full-stack passionné par le développement web et les nouvelles technologies.",
-        "Après une reconversion récente, je construis des applications web modernes, maintenables et orientées produit, avec une attention portée à la clarté du code, à l’expérience utilisateur et à la simplicité des solutions.",
-        "J’aime transformer une idée en produit concret, apprendre vite, itérer proprement et créer des projets utiles.",
+        "Pour moi, le développement est avant tout une façon de créer, de résoudre des problèmes et de donner vie à des idées.",
+        "Curieux de nature, je m'intéresse autant au développement web qu'à l'intelligence artificielle et aux nouvelles technologies. J'aime découvrir de nouveaux outils, comprendre leurs possibilités et les mettre en pratique à travers mes projets.",
+        "Ce qui me motive, c'est de construire des choses utiles, agréables à utiliser et pensées pour durer. J'apprécie autant le cheminement d'un projet que son résultat final."
+      ],
+      questions: [
+        {
+          "question": "Quelle est ta philosophie de développement ?",
+          "answer": "Faire simple, sans faire simpliste. Je privilégie les solutions claires, maintenables et adaptées aux besoins réels d'un projet. J'aime construire progressivement, comprendre mes choix techniques et améliorer ce qui existe plutôt que d'ajouter de la complexité inutile."
+        },
+        {
+          "question": "Comment concilies-tu créativité et rigueur technique ?",
+          "answer": "J'aime expérimenter librement, explorer différentes idées et sortir des sentiers battus. Mais lorsqu'il s'agit de concrétiser ces idées, j'accorde une réelle importance à la qualité du code, aux performances et à l'expérience utilisateur. Pour moi, la rigueur technique n'est pas un frein à la créativité : c'est ce qui permet de lui donner vie durablement."
+        },
+        {
+          "question": "Qu'apprécies-tu dans le travail en équipe ?",
+          "answer": "Les échanges d'idées, le partage de connaissances et les retours constructifs. J'aime proposer des solutions, mais aussi remettre mes choix en question lorsqu'une meilleure approche se présente. Pour moi, un bon projet se construit aussi en apprenant des autres."
+        }
       ],
     },
     timeline: {
@@ -602,9 +617,23 @@ export const translations = {
     about: {
       title: "Behind the screen",
       paragraphs: [
-        "I’m Théo, a full-stack developer passionate about web development and new technologies.",
-        "After a recent career change, I build modern, maintainable and product-minded web applications, with attention to code clarity, user experience and simple solutions.",
-        "I enjoy turning an idea into a concrete product, learning quickly, iterating cleanly and creating useful projects.",
+        "For me, software development is first and foremost a way to create, solve problems, and bring ideas to life.",
+        "Naturally curious, I'm just as interested in web development as I am in artificial intelligence and emerging technologies. I enjoy discovering new tools, understanding their potential, and putting them into practice through my projects.",
+        "What motivates me is building useful things that are enjoyable to use and designed to last. I enjoy the process of developing a project just as much as the end result."
+      ],
+      questions: [
+        {
+          "question": "What is your development philosophy?",
+          "answer": "Keep things simple without oversimplifying. I favour clear, maintainable solutions that meet the actual needs of a project. I like building incrementally, understanding my technical decisions, and improving what already exists rather than adding unnecessary complexity."
+        },
+        {
+          "question": "How do you balance creativity and technical rigour?",
+          "answer": "I enjoy experimenting freely, exploring different ideas, and thinking outside the box. But when it comes to bringing those ideas to life, I care deeply about code quality, performance, and user experience. To me, technical rigour doesn't limit creativity: it gives creative ideas a solid foundation to last."
+        },
+        {
+          "question": "What do you enjoy about teamwork?",
+          "answer": "Exchanging ideas, sharing knowledge, and receiving constructive feedback. I enjoy proposing solutions, but I'm also willing to reconsider my decisions when a better approach emerges. To me, building a successful project also means learning from others."
+        }
       ],
     },
     timeline: {
