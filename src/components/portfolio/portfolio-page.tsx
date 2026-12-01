@@ -3,11 +3,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Panel, StackedPanels } from "./stacked-panels";
-import { SiteFooter } from "./site-footer";
+import { PortfolioFooter } from "./portfolio-footer";
+import { ContactSection } from "./contact-section";
 
-import {
-  EnvelopeSimple,
-} from "@phosphor-icons/react";
 import type { Language, PortfolioTranslations } from "@/data/translations";
 
 import { SectionReveal } from "../ui/section-reveal";
@@ -119,29 +117,6 @@ function ProjectsSection({
   );
 }
 
-function ContactSection({ copy }: { copy: PortfolioTranslations["contact"] }) {
-  return (
-    <section id="contact" aria-labelledby="contact-title" className="contact-section">
-      <div aria-hidden="true" className="contact-backdrop">
-        <Image src="/images/about/jade-cartography.webp" alt="" width={960} height={540} sizes="(max-width: 767px) 480px, (max-width: 1023px) 650px, 860px" className="contact-cartography" />
-      </div>
-      <SectionReveal className="contact-content">
-        <h2 id="contact-title" className="contact-title reveal-item reveal-title font-display"><span className="reveal-title-content">{copy.title}</span></h2>
-        <p className="contact-description reveal-item">{copy.description}</p>
-        <a
-          href="mailto:theovbpro@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-cta reveal-item reveal-opacity-only"
-        >
-          <EnvelopeSimple size={19} weight="regular" aria-hidden="true" />
-          theovbpro@gmail.com
-        </a>
-      </SectionReveal>
-    </section>
-  );
-}
-
 export function PortfolioPage({ copy, language, header }: { copy: PortfolioTranslations; language: Language; header: ReactNode }) {
   return (
     <StackedPanels>
@@ -162,7 +137,7 @@ export function PortfolioPage({ copy, language, header }: { copy: PortfolioTrans
       </Panel>
       <Panel tone="contact">
         <div className="panel-content"><ContactSection copy={copy.contact} /></div>
-        <SiteFooter copy={copy.footer} />
+        <PortfolioFooter copy={copy} />
       </Panel>
     </StackedPanels>
   );

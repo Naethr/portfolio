@@ -131,8 +131,6 @@ export function createRevealTrace(root: HTMLElement) {
     if (!(event.target instanceof HTMLElement) || event.pseudoElement || !["opacity", "translate", "scale", "transform"].includes(event.propertyName)) return;
     const item = event.target.closest<HTMLElement>(".reveal-item");
     if (!item || !state.records.get(item)?.triggered || revealAnimatedElement(item) !== event.target) return;
-    // The CTA transform transition belongs to hover, not its reveal animation.
-    if (event.propertyName === "transform" && item.matches(".contact-cta")) return;
     record(item, event.type as Phase, { property: event.propertyName });
   };
   const transitionEvents = ["transitionrun", "transitionstart", "transitionend", "transitioncancel"] as const;

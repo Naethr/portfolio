@@ -21,32 +21,32 @@ const spaceGrotesk = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Théo Villalba | Développeur fullstack",
+    default: "Théo Villalba | Développeur Web Fullstack",
     template: "%s | Théo Villalba",
   },
   description:
-    "Développeur Full Stack. Découvrez mes projets et mon parcours.",
+    "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
   keywords: [
     "Théo Villalba",
-    "Développeur fullstack",
+    "Développeur Web Fullstack",
     "Portfolio Next.js",
     "React",
     "Ruby on Rails",
     "Refonte frontend",
   ],
   openGraph: {
-    title: "Théo Villalba | Développeur fullstack",
+    title: "Théo Villalba | Développeur Web Fullstack",
     description:
-      "Développeur Full Stack. Découvrez mes projets et mon parcours.",
+      "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
     type: "website",
     locale: "fr_FR",
     siteName: "Portfolio Théo Villalba",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Théo Villalba | Développeur fullstack",
+    title: "Théo Villalba | Développeur Web Fullstack",
     description:
-      "Développeur Full Stack. Découvrez mes projets et mon parcours.",
+      "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
   },
   robots: {
     index: true,

@@ -99,10 +99,22 @@ export type PortfolioTranslations = {
     skills: SkillCopy[];
   };
   contact: {
+    eyebrow: string;
     title: string;
     description: string;
+    invitation: string;
+    sendMessage: string;
+    copyEmail: string;
+    copied: string;
+    copyError: string;
+    linkedinHint: string;
+    githubHint: string;
+    newWindow: string;
   };
   footer: {
+    sectionsLabel: string;
+    professionalLabel: string;
+    backTop: string;
     rights: string;
     trademarkNotice: string;
     socialLinks: ProjectLink[];
@@ -482,7 +494,7 @@ export const translations = {
     navigationLinks,
     hero: {
       headline: "Théo Villalba",
-      role: "Développeur Fullstack & IA",
+      role: "Développeur Web Fullstack",
       introduction:
         "J'aime coder, expérimenter et donner vie à de nouvelles idées.\nBienvenue sur mon site !",
       projectsCta: "Voir les projets",
@@ -563,11 +575,22 @@ export const translations = {
       skills: frSkills,
     },
     contact: {
-      title: "Une idée, une question, ou simplement envie d’échanger ?",
-      description:
-        "Je suis disponible pour tous vos projets, ainsi que vos opportunités et discussions autour du développement web.",
+      eyebrow: "Prenons contact",
+      title: "Parlons de la suite.",
+      description: "Un projet en tête, une opportunité professionnelle ou simplement envie de discuter tech ?",
+      invitation: "Je serai ravi d'échanger avec vous.",
+      sendMessage: "M'envoyer un message",
+      copyEmail: "Copier l'adresse email",
+      copied: "Adresse copiée",
+      copyError: "Copie indisponible. Vous pouvez sélectionner l'adresse ci-dessus pour la copier manuellement.",
+      linkedinHint: "Échangeons professionnellement",
+      githubHint: "Explorez mon code",
+      newWindow: " (nouvel onglet)",
     },
     footer: {
+      sectionsLabel: "Sections du portfolio",
+      professionalLabel: "Liens professionnels",
+      backTop: "Retour en haut",
       rights: "© 2026 Théo Villalba. Tous droits réservés.",
       trademarkNotice:
         "Les marques, logos et noms de produits tiers appartiennent à leurs propriétaires respectifs.",
@@ -602,7 +625,7 @@ export const translations = {
     ],
     hero: {
       headline: "Théo Villalba",
-      role: "Fullstack & AI Developer",
+      role: "Fullstack Web Developer",
       introduction:
         "I enjoy coding, experimenting, and bringing new ideas to life.\nWelcome to my website!",
       projectsCta: "View projects",
@@ -683,11 +706,22 @@ export const translations = {
       skills: enSkills,
     },
     contact: {
-      title: "Have an idea, a question, or just want to talk?",
-      description:
-        "I’m available for your projects, opportunities, and conversations around web development.",
+      eyebrow: "Get in touch",
+      title: "Let's talk about what's next.",
+      description: "Have a project in mind, a career opportunity, or just feel like talking tech?",
+      invitation: "I'd be happy to hear from you.",
+      sendMessage: "Send me a message",
+      copyEmail: "Copy email address",
+      copied: "Email copied",
+      copyError: "Copy unavailable. You can select the address above to copy it manually.",
+      linkedinHint: "Let's connect professionally",
+      githubHint: "Explore my code",
+      newWindow: " (new tab)",
     },
     footer: {
+      sectionsLabel: "Portfolio sections",
+      professionalLabel: "Professional links",
+      backTop: "Back to top",
       rights: "© 2026 Théo Villalba. All rights reserved.",
       trademarkNotice:
         "Third-party trademarks, logos and product names belong to their respective owners.",
