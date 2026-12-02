@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { projectCollections, type Project } from "@/data/portfolio";
@@ -24,6 +24,16 @@ export function ProjectCollections({ projects, copy, language }: Props) {
   const compact = useSyncExternalStore(subscribeLayout, () => window.matchMedia(compactQuery).matches, () => false);
   const [selected, setSelected] = useState<string | null>("snipstack");
   const [lastSelected, setLastSelected] = useState("snipstack");
+  const selectionAnchor = useRef<{ element: HTMLButtonElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const anchor = selectionAnchor.current;
+    selectionAnchor.current = null;
+    if (!compact || !anchor) return;
+    // Collapsing a previous presentation above the tapped entry must not send
+    // that entry out of view. Preserve its screen position before the next paint.
+    const displacement = anchor.element.getBoundingClientRect().top - anchor.top;
+    if (Math.abs(displacement) > 1) window.scrollBy({ top: displacement, behavior: "instant" });
+  }, [selected, compact]);
   const collections = projectCollections.map(collection => ({
     ...collection, projects: projects.filter(project => project.collection === collection.id),
   })).filter(collection => collection.projects.length);
@@ -47,7 +57,8 @@ export function ProjectCollections({ projects, copy, language }: Props) {
                 aria-controls={`${id}-presentation`}
                 aria-labelledby={`${id}-name`} aria-describedby={`${id}-tagline`}
                 onPointerDown={event => { if (event.button === 0) event.preventDefault(); }}
-                onClick={() => {
+                onClick={(event) => {
+                  if (compact) selectionAnchor.current = { element: event.currentTarget, top: event.currentTarget.getBoundingClientRect().top };
                   setSelected(compact && selected === project.slug ? null : project.slug);
                   setLastSelected(project.slug);
                 }}

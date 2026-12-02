@@ -109,7 +109,7 @@
   .contactCard { padding: calc(1.5rem + 1px); }
   .address { font-size: clamp(1rem, 4.8vw, 1.4rem); }
   .upperTrace { width: 230px; left: -2rem; top: 0.6rem; }
-  .rightRail, .signal { display: none; }
+  .rightRail { display: none; }
 }
 @media (max-width: 359px) {
   .contactCard { padding: calc(1.1rem + 1px); }

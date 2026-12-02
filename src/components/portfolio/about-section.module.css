@@ -112,7 +112,6 @@
   .portraitRight { width: 82px; right: -102px; top: -0.25rem; }
   .question { gap: 0.5rem; padding-inline: 0.25rem; }
   .answer { padding-inline: 2.25rem 1rem; }
-  .signal { display: none; }
 }
 @media (max-width: 359px) {
   .portraitRight { display: none; }

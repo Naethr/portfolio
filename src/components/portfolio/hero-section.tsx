@@ -34,21 +34,30 @@ export function HeroSection({ copy }: { copy: PortfolioTranslations["hero"] }) {
     const section = sectionRef.current;
     if (!section) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const documentRoot = document.documentElement;
+    // Never hide an already visible fallback (blocked script or slow hydration).
+    // The document marker also prevents replay after a client-side navigation.
+    if (motion.matches || !["pending", "running"].includes(documentRoot.dataset.portfolioIntro ?? "")) return;
     introductionStartedAt ??= performance.now();
     const startedAt = introductionStartedAt;
-    section.style.setProperty("--circuit-clock", `${-(performance.now() - startedAt)}ms`);
-    section.setAttribute("data-circuits-ready", "");
+    documentRoot.dataset.portfolioIntro = "running";
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    function finish() {
+    function clearWriting() {
       clearTimeout(timer);
       section!.removeAttribute("data-writing");
       section!.querySelectorAll("[data-cursor]").forEach((character) => character.removeAttribute("data-cursor"));
     }
 
+    function finish() {
+      clearWriting();
+      documentRoot.dataset.portfolioIntro = "done";
+      document.dispatchEvent(new Event("portfolio-intro-complete"));
+    }
+
     function tick() {
       const elapsed = performance.now() - startedAt;
-      if (motion.matches || elapsed >= totalDuration) {
+      if (motion.matches || documentRoot.dataset.portfolioIntro === "done" || elapsed >= totalDuration) {
         finish();
         return;
       }
@@ -67,12 +76,12 @@ export function HeroSection({ copy }: { copy: PortfolioTranslations["hero"] }) {
       timer = setTimeout(tick, 30);
     }
 
-    // The server and first client render contain the same complete, visible text.
-    // Only this enhancement hides characters; without JS everything stays visible.
+    // The head script has already armed the matching CSS before first paint.
+    // Keep the original stages, pauses, cursor, rule and CTA timing intact.
     tick();
     motion.addEventListener("change", finish);
     return () => {
-      finish();
+      clearWriting();
       motion.removeEventListener("change", finish);
     };
   }, []);

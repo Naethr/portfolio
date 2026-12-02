@@ -81,6 +81,28 @@ const themeInitScript = `
 })();
 `;
 
+// Arm only the portfolio, before its HTML can paint. Without this script the
+// server content is visible. A stalled/failed hydration always fails open.
+const portfolioIntroScript = `
+(() => {
+  const root = document.documentElement;
+  if (location.pathname !== "/" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.dataset.portfolioIntro = "pending";
+  const release = () => {
+    root.dataset.portfolioIntro = "done";
+    document.dispatchEvent(new Event("portfolio-intro-complete"));
+  };
+  const pending = setTimeout(() => {
+    if (root.dataset.portfolioIntro === "pending") release();
+  }, 2500);
+  const watchdog = setTimeout(release, 8500);
+  document.addEventListener("portfolio-intro-complete", () => {
+    clearTimeout(pending);
+    clearTimeout(watchdog);
+  }, { once: true });
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -95,6 +117,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: portfolioIntroScript }} />
       </head>
       <body className="min-h-full font-sans">
         <a href="#content" className="skip-link">

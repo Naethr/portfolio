@@ -15,7 +15,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="theme-accent-control inline-flex rounded-full border px-5 py-3 text-sm font-medium transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5"
+          className="hero-primary-link inline-flex rounded-full border px-5 py-3 text-sm font-medium transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5"
         >
           Back to home
         </Link>

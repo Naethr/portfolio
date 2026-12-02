@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { createCircuitPicker } from "./circuit-selection";
 import { useEffect, useRef } from "react";
 
 // Routes use the original WebP pixel coordinates; the SVG shares its image's box.
@@ -8,21 +9,21 @@ const motifs = {
   left: {
     file: "projects-left", width: 309, height: 647, className: "projects-brass-left",
     sizes: "(min-width: 1680px) 200px, (min-width: 1400px) 10vw, 1px",
-    routes: ["M39 506 V388 L99 330 V284 L122 260.5 H177.5 L200 237.5 H247", "M79 530 V435 L119 391 H161 L179.5 372 H211"],
+    routes: ["M39 506 V388 L99 330 V284 L122 260.5 H177.5 L200 237.5 H247", "M79 530 V435 L119 391 H161 L179.5 372 H211", "M57 630 V399 L153 304 H200"],
   },
   right: {
     file: "projects-right", width: 286, height: 648, className: "projects-brass-right", sizes: "(min-width: 1680px) 200px, (min-width: 1400px) 10vw, 1px",
-    routes: ["M249 630 V351 L167 283 V212", "M123 468.5 H196 L235 430 V350 L183 300 V196 L272 106"],
+    routes: ["M252.5 630 V350 L196.5 295 V269 L183.5 256 V196 L272 106", "M123 468.5 H196 L235 430 V346 L168.5 283 V212", "M22 419 H59 L82 396 H164 L173 387 V336 L124 287 V215 L217 122"],
   },
   traces: {
     file: "contact-traces", width: 678, height: 97, className: "projects-traces",
     sizes: "(min-width: 1440px) 380px, 28vw",
-    routes: ["M30 81.5 H360", "M230 55.5 H370"],
+    routes: ["M30 81.5 H360", "M230 55.5 H370", "M430 36.5 H539 L550 46.5 H655"],
   },
   bridge: {
     file: "timeline-traces", width: 586, height: 175, className: "projects-brass-bridge",
     sizes: "(max-width: 767px) 160px, 220px",
-    routes: ["M265 118.5 H450", "M232 90.5 H324 L376 40 H559"],
+    routes: ["M265 118.5 H450", "M63 160 H174 L231 102 H343 L388 56 H461", "M232 90.5 H324 L376 40 H559"],
   },
 } as const;
 
@@ -58,12 +59,12 @@ export function ProjectCircuits() {
     type Candidate = { track: (typeof tracks)[number]; start: number; end: number };
     const visible = new Set<HTMLElement>();
     const nextPanel = document.querySelector(".panel-skills");
-    const motion = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let timer: ReturnType<typeof setTimeout> | undefined;
     let scrollTimer: ReturnType<typeof setTimeout> | undefined;
     let pulse: Animation | undefined;
     let active: (Candidate & { dash: number }) | undefined;
-    let lastIndex = -1;
+    const pickTrack = createCircuitPicker<(typeof tracks)[number]>();
 
     function exposed(point: DOMPoint) {
       if (point.x < 2 || point.y < 2 || point.x >= innerWidth - 2 || point.y >= innerHeight - 2) return false;
@@ -73,7 +74,7 @@ export function ProjectCircuits() {
     function eligible(): Candidate[] {
       if (document.hidden || !motion.matches) return [];
       return tracks.flatMap(track => {
-        if (!visible.has(track.asset)) return [];
+        if (!track.asset.getClientRects().length || !visible.has(track.asset)) return [];
         const matrix = track.path.getScreenCTM();
         if (!matrix) return [];
         let first = 0, bestFirst = 0, bestLast = -1;
@@ -98,11 +99,8 @@ export function ProjectCircuits() {
       timer = undefined;
       const candidates = eligible();
       if (!candidates.length) return;
-      // Rotate through visible motifs: a single signal at a time across the section.
-      const asset = candidates.find(candidate => assets.indexOf(candidate.track.asset) > lastIndex)?.track.asset ?? candidates[0].track.asset;
-      lastIndex = assets.indexOf(asset);
-      const routes = candidates.filter(candidate => candidate.track.asset === asset);
-      const { track, start, end } = routes[Math.floor(Math.random() * routes.length)];
+      const chosen = pickTrack(candidates.map(candidate => candidate.track));
+      const { track, start, end } = candidates.find(candidate => candidate.track === chosen)!;
       const path = track.path;
       const matrix = path.getScreenCTM();
       if (!matrix) return;
@@ -126,7 +124,7 @@ export function ProjectCircuits() {
       const candidates = eligible();
       if (!candidates.length) { stop(); return; }
       if (active && !candidates.some(candidate => candidate.track === active!.track && candidate.start <= active!.start && candidate.end >= active!.end)) stop();
-      if (timer === undefined && !pulse) timer = setTimeout(play, 1400 + Math.random() * 2200);
+      if (timer === undefined && !pulse) timer = setTimeout(play, 700 + Math.random() * 2000);
     }
     function onScroll() {
       if (!motion.matches || document.hidden) return;
@@ -157,6 +155,7 @@ export function ProjectCircuits() {
     const resize = new ResizeObserver(sync);
     assets.forEach(asset => resize.observe(asset));
     resize.observe(section);
+    section.addEventListener("load", sync, true);
     document.addEventListener("visibilitychange", sync);
     document.addEventListener("focusin", sync);
     motion.addEventListener("change", sync);
@@ -167,6 +166,7 @@ export function ProjectCircuits() {
       clearTimeout(scrollTimer);
       visibility.disconnect();
       resize.disconnect();
+      section?.removeEventListener("load", sync, true);
       document.removeEventListener("visibilitychange", sync);
       document.removeEventListener("focusin", sync);
       motion.removeEventListener("change", sync);
