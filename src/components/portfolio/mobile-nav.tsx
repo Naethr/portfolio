@@ -1,7 +1,7 @@
 'use client';
 
 import { List, MoonIcon, SunIcon, X } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -33,7 +33,8 @@ export function MobileNav({
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const reducedMotion = useReducedMotion();
   const shouldRestoreFocusRef = useRef(false);
 
   useEffect(() => {
@@ -42,19 +43,26 @@ export function MobileNav({
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.showModal();
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onLayoutChange = () => {
+      if (desktop.matches) {
+        setOpen(false);
+        buttonRef.current?.closest(".site-header")?.querySelector("a")?.focus();
+      }
     };
-  }, [open]);
+    desktop.addEventListener("change", onLayoutChange);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", onLayoutChange);
+    };
+  }, [open, portalTarget]);
 
   useEffect(() => {
     if (!open) {
-      if (shouldRestoreFocusRef.current) {
-        buttonRef.current?.focus();
-        shouldRestoreFocusRef.current = false;
-      }
-
       return;
     }
 
@@ -87,7 +95,7 @@ export function MobileNav({
   const ThemeIcon = theme === "dark" ? SunIcon : MoonIcon;
 
   return (
-    <div className="relative lg:hidden">
+    <div className="relative xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -101,16 +109,35 @@ export function MobileNav({
       </button>
       {portalTarget
         ? createPortal(
-            <AnimatePresence>
+            <AnimatePresence onExitComplete={() => {
+              // The native modal keeps the page inert until its exit completes.
+              dialogRef.current?.close();
+              if (shouldRestoreFocusRef.current) {
+                buttonRef.current?.focus({ preventScroll: true });
+                shouldRestoreFocusRef.current = false;
+              }
+            }}>
               {open ? (
-                <motion.div
+                <motion.dialog
+                  ref={dialogRef}
                   id="mobile-navigation"
+                  aria-label={copy.navigationLabel}
+                  onCancel={(event) => { event.preventDefault(); closeMenu(true); }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Tab") return;
+                    const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a[href], button"));
+                    const first = controls[0], last = controls.at(-1);
+                    if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+                      event.preventDefault();
+                      (event.shiftKey ? last : first)?.focus();
+                    }
+                  }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.25 }}
                   onClick={() => closeMenu(true)}
-                  className="theme-mobile-overlay fixed inset-0 z-40 px-6 pb-10 pt-28 backdrop-blur-xl"
+                  className="theme-mobile-overlay mobile-navigation fixed inset-0 z-40 px-6 pb-10 pt-28 backdrop-blur-xl"
                 >
                   <button
                     ref={closeButtonRef}
@@ -124,21 +151,20 @@ export function MobileNav({
                   <nav
                     aria-label={copy.navigationLabel}
                     onClick={(event) => event.stopPropagation()}
-                    className="mx-auto flex h-full max-w-md flex-col"
+                    className="mobile-navigation-content mx-auto flex min-h-full max-w-md flex-col gap-6"
                   >
-                    <div className="flex flex-1 flex-col justify-center gap-4">
+                    <div className="mobile-navigation-links flex flex-1 flex-col justify-center gap-4">
                       {links.map((link, index) => (
                         <motion.a
                           key={link.href}
-                          ref={index === 0 ? firstLinkRef : undefined}
                           href={link.href}
                           onClick={() => closeMenu()}
-                          initial={{ opacity: 0, y: 18 }}
+                          initial={{ opacity: 0, y: reducedMotion ? 0 : 18 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 12 }}
+                          exit={{ opacity: 0, y: reducedMotion ? 0 : 12 }}
                           transition={{
-                            duration: 0.45,
-                            delay: index * 0.06,
+                            duration: reducedMotion ? 0 : 0.45,
+                            delay: reducedMotion ? 0 : index * 0.06,
                             ease: [0.22, 1, 0.36, 1],
                           }}
                           className="theme-text-primary border-b border-[var(--border-soft)] pb-4 text-3xl font-medium tracking-[-0.05em]"
@@ -152,7 +178,7 @@ export function MobileNav({
                         type="button"
                         aria-label={languageSwitchAriaLabel}
                         onClick={onToggleLanguage}
-                        className="theme-control inline-flex h-12 min-w-12 items-center justify-center rounded-full border px-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(127,169,155,0.72)] active:scale-[0.98]"
+                        className="theme-control inline-flex h-12 min-w-12 items-center justify-center rounded-full border px-3 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(127,169,155,0.72)] active:scale-[0.98]"
                       >
                         {languageSwitchText}
                       </button>
@@ -173,7 +199,7 @@ export function MobileNav({
                       </a>
                     </div>
                   </nav>
-                </motion.div>
+                </motion.dialog>
               ) : null}
             </AnimatePresence>,
             portalTarget,

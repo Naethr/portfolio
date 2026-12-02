@@ -1,0 +1,64 @@
+/* Content is visible by default, including SSR, hydration and unsupported browsers. */
+.reveal-item { --reveal-css-version: 13R-E; --reveal-delay: 0ms; --reveal-distance: 22px; --reveal-duration: 650ms; }
+.reveal-title { overflow: clip; }
+.reveal-title-content { display: block; }
+.projects-section p.reveal-item,
+.constellation-intro.reveal-item,
+.reveal-timeline-intro { --reveal-delay: 80ms; }
+.constellation-atlas.reveal-item,
+.constellation-mobile.reveal-item,
+.about-portrait.reveal-item { --reveal-delay: 120ms; --reveal-scale: 0.985; }
+.about-prose p:nth-child(1) { --reveal-delay: 70ms; }
+.about-prose p:nth-child(2) { --reveal-delay: 140ms; }
+.about-prose p:nth-child(n+3) { --reveal-delay: 210ms; }
+.reveal-timeline-controls { --reveal-delay: 120ms; }
+.reveal-timeline-viewport { --reveal-delay: 160ms; }
+.project-explorer.reveal-item { --reveal-scale: 0.965; --reveal-delay: 50ms; }
+
+@media (max-width: 767px) {
+  .reveal-item { --reveal-distance: 12px; --reveal-duration: 560ms; }
+  .project-explorer.reveal-item { --reveal-scale: 0.985; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* data-reveal belongs to the item itself, not to an ancestor. */
+  .reveal-item[data-reveal="pending"] { opacity: 0; }
+  .reveal-item[data-reveal="visible"] {
+    animation: reveal-rise var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) backwards;
+  }
+  .reveal-title[data-reveal] { opacity: 1; animation: none; }
+  .reveal-title[data-reveal="pending"] .reveal-title-content { opacity: 0; }
+  .reveal-title[data-reveal="visible"] .reveal-title-content {
+    animation: reveal-title 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) backwards;
+  }
+  .project-explorer[data-reveal="visible"],
+  .constellation-atlas[data-reveal="visible"],
+  .constellation-mobile[data-reveal="visible"],
+  .about-portrait[data-reveal="visible"] { animation-name: reveal-depth; }
+  .reveal-opacity-only[data-reveal="visible"] { animation-name: reveal-fade; }
+
+  .about-title[data-reveal]::after { transform-origin: left center; }
+  .about-title[data-reveal="pending"]::after { opacity: 0; }
+  .about-title[data-reveal="visible"]::after {
+    animation: reveal-brass 750ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay) + 130ms) backwards;
+  }
+}
+
+@keyframes reveal-rise {
+  from { opacity: 0; translate: 0 var(--reveal-distance); }
+  to { opacity: 1; translate: none; }
+}
+@keyframes reveal-title {
+  from { opacity: 0.25; transform: translateY(105%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-depth {
+  from { opacity: 0; translate: 0 var(--reveal-distance); scale: var(--reveal-scale); }
+  to { opacity: 1; translate: none; scale: 1; }
+}
+@keyframes reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-brass {
+  from { opacity: 0; transform: scaleX(0.15); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: scaleX(1); }
+}

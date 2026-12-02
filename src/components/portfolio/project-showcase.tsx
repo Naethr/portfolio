@@ -1,20 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight, GitBranch } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, GitBranch, X } from "@phosphor-icons/react";
+import { siRubyonrails, siReact, siNextdotjs, siTypescript, siTailwindcss, siPostgresql, siJavascript, siExpress, siVite, siStimulus, type SimpleIcon } from "simple-icons";
 
 import type { Project } from "@/data/portfolio";
 import type { Language, PortfolioTranslations } from "@/data/translations";
 
-type ProjectCardProps = {
+type ProjectPresentationProps = {
   project: Project;
   copy: PortfolioTranslations["projectShowcase"];
   language: Language;
 };
 
-function ProjectVisual({ project }: { project: Project }) {
+// Keep keyboard focus inside the top-layer dialog, including at its boundaries.
+function containDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== "Tab") return;
+  const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], [tabindex='0']"));
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (!first || !last) return;
+  if (event.shiftKey ? document.activeElement === first || document.activeElement === event.currentTarget : document.activeElement === last) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}
+
+export function ProjectVisual({ project }: { project: Project }) {
   return (
     <div className={`project-visual project-visual-${project.placeholder ?? "portfolio"}`}>
       <div aria-hidden="true" className="project-visual-art">
@@ -25,7 +38,7 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
-function ProjectScreenshot({ project, screenshot, copy, language, reducedMotion }: ProjectCardProps & { screenshot: NonNullable<Project["screenshot"]>; reducedMotion: boolean | null }) {
+function ProjectScreenshot({ project, screenshot, copy, language }: ProjectPresentationProps & { screenshot: NonNullable<Project["screenshot"]> }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
@@ -37,7 +50,7 @@ function ProjectScreenshot({ project, screenshot, copy, language, reducedMotion 
   function closeDialog() {
     const dialog = dialogRef.current;
     if (!dialog?.open || closeTimer.current !== null) return;
-    if (reducedMotion) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       dialog.close();
       return;
     }
@@ -55,7 +68,9 @@ function ProjectScreenshot({ project, screenshot, copy, language, reducedMotion 
         ref={triggerRef}
         type="button"
         aria-label={`${copy.openScreenshotLabel} : ${project.name}`}
-        className="project-media project-media-link relative block w-full cursor-pointer overflow-hidden border-0 p-0"
+        aria-haspopup="dialog"
+        className="project-media project-media-link relative block w-full overflow-hidden border-0 p-0"
+        onPointerDown={event => { if (event.button === 0) event.preventDefault(); }}
         onClick={() => {
           dialogRef.current?.showModal();
           dialogRef.current?.focus();
@@ -66,7 +81,7 @@ function ProjectScreenshot({ project, screenshot, copy, language, reducedMotion 
           alt={screenshot.alt[language]}
           width={screenshot.width}
           height={screenshot.height}
-          sizes="(min-width: 1100px) 400px, (min-width: 680px) 48vw, 100vw"
+          sizes="(min-width: 1280px) 736px, (min-width: 960px) calc(63vw - 4rem), calc(100vw - 2rem)"
           className="project-media-image"
         />
       </button>
@@ -80,20 +95,12 @@ function ProjectScreenshot({ project, screenshot, copy, language, reducedMotion 
           if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
           closeTimer.current = null;
           dialogRef.current?.classList.remove("project-lightbox-closing");
-          triggerRef.current?.focus();
+          triggerRef.current?.focus({ preventScroll: true });
         }}
-        onKeyDown={(event) => {
-          if (event.key === "Tab") {
-            event.preventDefault();
-            dialogRef.current?.focus();
-          }
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            closeDialog();
-          }
-        }}
+        onKeyDown={containDialogFocus}
         onClick={closeDialog}
       >
+        <button type="button" className="project-dialog-close project-lightbox-close" aria-label={copy.closeScreenshotLabel} onClick={event => { event.stopPropagation(); closeDialog(); }}><X size={22} aria-hidden="true" /></button>
         <div className="project-lightbox-panel">
           <Image
             src={screenshot.src}
@@ -110,44 +117,61 @@ function ProjectScreenshot({ project, screenshot, copy, language, reducedMotion 
   );
 }
 
-export function ProjectCard({ project, copy, language }: ProjectCardProps) {
-  const reducedMotion = useReducedMotion();
+export function ProjectPresentation({ project, copy, language }: ProjectPresentationProps) {
   const titleId = `project-${project.slug}-title`;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    <article
       aria-labelledby={titleId}
-      className="project-card group relative flex min-w-0 flex-col overflow-hidden border"
+      className="project-presentation relative flex min-w-0 flex-col"
     >
-      <span aria-hidden="true" className="project-card-corner" />
       {project.screenshot ? (
-        <ProjectScreenshot project={project} screenshot={project.screenshot} copy={copy} language={language} reducedMotion={reducedMotion} />
+        <ProjectScreenshot project={project} screenshot={project.screenshot} copy={copy} language={language} />
       ) : (
         <div className="project-media relative overflow-hidden"><ProjectVisual project={project} /></div>
       )}
-      <div className="project-card-body flex flex-1 flex-col px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 id={titleId} className="project-card-title text-[clamp(1.7rem,2.2vw,2.05rem)] leading-[1.12]">
+      <div className="project-presentation-body flex flex-1 flex-col">
+        <div className="flex flex-col items-start gap-3">
+          <h4 id={titleId} className="project-title text-[clamp(1.7rem,2.2vw,2.05rem)] leading-[1.12]">
             {project.name}
-          </h3>
+          </h4>
           <span className="project-category rounded-full border px-2.5 py-1 text-[0.66rem] font-medium leading-tight">
             {project.category[language]}
           </span>
         </div>
         <p className="project-description mt-4 text-sm leading-[1.65]">{project.description[language]}</p>
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={copy.technologyLabel}>
-          {project.technologies.map((technology) => (
-            <li key={technology} className="project-tech rounded-full border px-2.5 py-1 text-[0.68rem] font-medium leading-tight">
-              {technology}
-            </li>
-          ))}
-        </ul>
-        {(project.liveUrl || project.githubUrl || project.comingSoon) && (
-          <div className="mt-auto flex flex-wrap gap-2 pt-6">
+        <ProjectTechnologies project={project} copy={copy} />
+        <div className="project-presentation-actions mt-auto flex flex-wrap items-center gap-2 pt-6">
+          <ProjectDetails project={project} copy={copy} language={language} />
+          <ProjectLinks project={project} copy={copy} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+
+const technologyIcons: Record<string, SimpleIcon> = {
+  "Ruby on Rails": siRubyonrails, React: siReact, "Next.js": siNextdotjs,
+  TypeScript: siTypescript, "Tailwind CSS": siTailwindcss, PostgreSQL: siPostgresql,
+  JavaScript: siJavascript, "Express.js": siExpress, Vite: siVite, Stimulus: siStimulus,
+};
+
+function ProjectTechnologies({ project, copy }: Pick<ProjectPresentationProps, "project" | "copy">) {
+  return <ul className="project-technologies mt-5 flex flex-wrap gap-2" aria-label={copy.technologyLabel}>
+    {project.technologies.map(technology => {
+      const icon = technologyIcons[technology];
+      return <li key={technology} className="project-tech inline-flex items-center gap-2 rounded border px-2.5 py-1.5 text-xs leading-tight">
+        {icon && <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={icon.path} /></svg>}
+        {technology}
+      </li>;
+    })}
+  </ul>;
+}
+
+function ProjectLinks({ project, copy }: Pick<ProjectPresentationProps, "project" | "copy">) {
+  return (project.liveUrl || project.githubUrl || project.comingSoon) ? (
+          <div className="project-links flex flex-wrap gap-2">
             {project.liveUrl && (
               <a className="project-action inline-flex min-h-11 items-center gap-2 rounded-[0.2rem] border px-3.5 py-2 text-xs font-semibold" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                 {copy.liveLinkLabel}<ArrowUpRight aria-hidden="true" size={16} />
@@ -164,8 +188,33 @@ export function ProjectCard({ project, copy, language }: ProjectCardProps) {
               </button>
             )}
           </div>
-        )}
+  ) : null;
+}
+
+// Defer pointer focus to showModal: focusing a trigger first can release sticky
+// panels between pointerdown and click when switching from keyboard navigation.
+function ProjectDetails({ project, copy, language }: ProjectPresentationProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const titleId = `project-${project.slug}-details`;
+  return <>
+    <button ref={trigger} type="button" className="project-action project-details-trigger inline-flex min-h-11 items-center gap-2 rounded border px-3.5 py-2 text-xs font-semibold" aria-haspopup="dialog" aria-label={`${copy.detailsLabel} : ${project.name}`} onPointerDown={event => { if (event.button === 0) event.preventDefault(); }} onClick={() => dialog.current?.showModal()}>
+      {copy.detailsLabel}<ArrowUpRight size={16} aria-hidden="true" />
+    </button>
+    <dialog ref={dialog} onKeyDown={containDialogFocus} className="project-detail-dialog" aria-labelledby={titleId} onClose={() => trigger.current?.focus({ preventScroll: true })} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <div className="project-detail-panel">
+        <div className="project-detail-header">
+          <h2 id={titleId} className="project-title">{project.name}</h2>
+          <button type="button" className="project-dialog-close" aria-label={copy.closeDetailsLabel} onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true" /></button>
+        </div>
+        {project.screenshot && <Image src={project.screenshot.src} alt={project.screenshot.alt[language]} width={project.screenshot.width} height={project.screenshot.height} sizes="(min-width: 900px) 800px, 94vw" className="project-detail-image" />}
+        <div className="project-detail-body">
+          <p className="project-detail-category">{project.category[language]}</p>
+          <p className="project-description">{(project.details ?? project.description)[language]}</p>
+          <ProjectTechnologies project={project} copy={copy} />
+          <div className="mt-6"><ProjectLinks project={project} copy={copy} /></div>
+        </div>
       </div>
-    </motion.article>
-  );
+    </dialog>
+  </>;
 }

@@ -1,0 +1,30 @@
+.page {
+  --text-primary: var(--hero-heading);
+  --text-secondary: var(--hero-body);
+  --text-muted: var(--hero-body);
+  --text-subtle: var(--hero-body);
+  --border-soft: var(--hero-rule);
+  /* The opaque surface covers the legacy shell decorations on these pages. */
+  background: var(--panel-hero);
+  color: var(--text-primary);
+}
+
+.page :global(.legal-control) {
+  border-color: var(--hero-secondary-border);
+  background: transparent;
+  color: var(--hero-secondary-text);
+}
+
+.page :global(.legal-control):hover {
+  border-color: var(--accent);
+  background: var(--hero-secondary-hover);
+  color: var(--text-primary);
+}
+
+.page footer a {
+  color: var(--accent);
+}
+
+.page footer a:hover {
+  color: var(--text-primary);
+}

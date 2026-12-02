@@ -2,49 +2,51 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const manrope = localFont({
-  src: "../fonts/Manrope-Latin.woff2",
-  weight: "200 800",
-  variable: "--font-manrope",
+const inter = localFont({
+  src: "../fonts/Inter-Latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
-const marcellus = localFont({
-  src: "../fonts/Marcellus-Latin.woff2",
-  weight: "400",
-  variable: "--font-marcellus",
+const spaceGrotesk = localFont({
+  src: "../fonts/SpaceGrotesk-Latin.woff2",
+  weight: "300 700",
+  variable: "--font-space-grotesk",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
+  fallback: ["Arial", "sans-serif"],
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Théo Villalba | Développeur fullstack",
+    default: "Théo Villalba | Développeur Web Fullstack",
     template: "%s | Théo Villalba",
   },
   description:
-    "Développeur Full Stack. Découvrez mes projets et mon parcours.",
+    "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
   keywords: [
     "Théo Villalba",
-    "Développeur fullstack",
+    "Développeur Web Fullstack",
     "Portfolio Next.js",
     "React",
     "Ruby on Rails",
     "Refonte frontend",
   ],
   openGraph: {
-    title: "Théo Villalba | Développeur fullstack",
+    title: "Théo Villalba | Développeur Web Fullstack",
     description:
-      "Développeur Full Stack. Découvrez mes projets et mon parcours.",
+      "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
     type: "website",
     locale: "fr_FR",
     siteName: "Portfolio Théo Villalba",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Théo Villalba | Développeur fullstack",
+    title: "Théo Villalba | Développeur Web Fullstack",
     description:
-      "Développeur Full Stack. Découvrez mes projets et mon parcours.",
+      "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
   },
   robots: {
     index: true,
@@ -79,6 +81,28 @@ const themeInitScript = `
 })();
 `;
 
+// Arm only the portfolio, before its HTML can paint. Without this script the
+// server content is visible. A stalled/failed hydration always fails open.
+const portfolioIntroScript = `
+(() => {
+  const root = document.documentElement;
+  if (location.pathname !== "/" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.dataset.portfolioIntro = "pending";
+  const release = () => {
+    root.dataset.portfolioIntro = "done";
+    document.dispatchEvent(new Event("portfolio-intro-complete"));
+  };
+  const pending = setTimeout(() => {
+    if (root.dataset.portfolioIntro === "pending") release();
+  }, 2500);
+  const watchdog = setTimeout(release, 8500);
+  document.addEventListener("portfolio-intro-complete", () => {
+    clearTimeout(pending);
+    clearTimeout(watchdog);
+  }, { once: true });
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,10 +113,11 @@ export default function RootLayout({
       lang="fr"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${manrope.variable} ${marcellus.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full scroll-smooth antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: portfolioIntroScript }} />
       </head>
       <body className="min-h-full font-sans">
         <a href="#content" className="skip-link">
