@@ -79,7 +79,7 @@ const milestones: MilestoneSource[] = [
   {
     id: "thp-internship",
     period: { fr: "Juillet – Août 2026", en: "July – August 2026" },
-    title: { fr: "Stage THP — Développeur Full-Stack", en: "THP internship — Full-Stack Developer" },
+    title: { fr: "Stage THP — Développeur Web Fullstack", en: "THP internship — Fullstack Web Developer" },
     description: { fr: "Refonte complète d’un site web en peer programming, de la conception à l’implémentation, dans le cadre de The Hacking Project.", en: "Full website redesign carried out through pair programming, from design to implementation, as part of The Hacking Project." },
   },
   {

@@ -1,0 +1,122 @@
+/* Only the legacy panel landscape is suppressed here. The timeline's source,
+   layout, internal artwork and animation remain untouched. */
+.panel :global(#parcours) > div[aria-hidden="true"]:first-child { display: none; }
+
+/* Static ambient light stays behind the timeline, within its existing bounds. */
+.panel :global(#parcours)::before {
+  --ambient-blue: rgb(57 115 158 / 40%);
+  --ambient-jade: rgb(105 182 163 / 24%);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 64% 42% at 30% 49%, var(--ambient-blue), transparent 100%),
+    radial-gradient(ellipse 58% 38% at 72% 51%, var(--ambient-jade), transparent 100%);
+}
+
+:global([data-theme="light"]) .panel :global(#parcours)::before {
+  --ambient-blue: rgb(225 242 254 / 62%);
+  --ambient-jade: rgb(219 244 233 / 48%);
+}
+
+.questions {
+  --about-brass: #cbb184;
+  --about-ink: #f0eadb;
+  --about-copy: #d7e3df;
+  --about-line: rgb(203 177 132 / 38%);
+  --about-active: rgb(203 177 132 / 6%);
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--about-line);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+.item { border-top: 1px solid var(--about-line); }
+.item[open] { background: var(--about-active); }
+.question {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 1.15rem 0.6rem;
+  min-height: 3.5rem;
+  color: var(--about-ink);
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.question::-webkit-details-marker { display: none; }
+.question::marker { content: ""; }
+.question:focus-visible { outline: 2px solid var(--about-brass); outline-offset: 3px; border-radius: 2px; }
+.number { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--about-brass); }
+.symbol { color: var(--about-brass); font-size: 1.25rem; line-height: 1; text-align: center; }
+.symbol::before { content: "+"; }
+.item[open] .symbol::before { content: "−"; }
+.answer { padding: 0 2.35rem 1.3rem 2.85rem; color: var(--about-copy); font-size: 0.95rem; line-height: 1.8; }
+@media (hover: hover) { .question:hover { background: var(--about-active); } }
+/* Native disclosure remains functional without animation support. */
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+  .item { interpolate-size: allow-keywords; }
+  .item::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 250ms ease, content-visibility 250ms allow-discrete;
+  }
+  .item[open]::details-content { height: auto; }
+}
+:global([data-theme="light"]) .questions {
+  --about-brass: #80653d;
+  --about-ink: #1b3738;
+  --about-copy: #294a49;
+  --about-line: rgb(128 101 61 / 38%);
+  --about-active: rgb(128 101 61 / 6%);
+}
+
+.panel :global(.about-scene) { padding-bottom: 1.5rem; }
+
+/* Two absolute decorative layers preserve every content measurement: a
+   viewport-wide perimeter and portrait-relative branches. Neither reaches the timeline. */
+.portraitFrame { position: relative; justify-self: end; width: 100%; max-width: 16rem; }
+.sceneCircuits { position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); overflow: clip; pointer-events: none; }
+.circuits { position: absolute; inset: 0; pointer-events: none; }
+.brass { position: absolute; opacity: 0.54; pointer-events: none; }
+.brass img { display: block; width: 100%; height: auto; }
+.upperLeft { width: clamp(220px, 24vw, 340px); left: -1.5rem; top: 0.25rem; transform: rotate(180deg); }
+.upperRight { width: clamp(220px, 28vw, 360px); right: -1.5rem; top: 0.5rem; }
+.lowerLeft { display: none; }
+.portraitLeft { width: 110px; left: -134px; top: 1.5rem; }
+.portraitRight { width: 125px; right: -145px; top: -1.5rem; }
+.signal { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #eed8a8; stroke-linecap: round; }
+.signal path { opacity: 0; }
+:global([data-theme="light"]) .brass { opacity: 0.44; }
+:global([data-theme="light"]) .signal { stroke: #8b703f; }
+@media (min-width: 1700px) {
+  .lowerLeft { display: block; width: min(360px, calc((100vw - 1120px) / 2 - 40px)); left: -1rem; bottom: 1.5rem; transform: scaleX(-1); }
+}
+@media (min-width: 768px) and (max-width: 1399px) {
+  .portraitRight { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .portraitLeft { width: 80px; left: 168px; top: -104px; transform: rotate(90deg); transform-origin: 0 0; }
+}
+@media (max-width: 767px) {
+  .portraitFrame { width: 9rem; justify-self: center; }
+  .upperLeft { width: 170px; left: -2rem; }
+  .upperRight { width: 190px; right: -2.5rem; top: 0.75rem; }
+  .portraitLeft { width: 64px; left: -80px; top: 0.5rem; }
+  .portraitRight { width: 82px; right: -102px; top: -0.25rem; }
+  .question { gap: 0.5rem; padding-inline: 0.25rem; }
+  .answer { padding-inline: 2.25rem 1rem; }
+}
+@media (max-width: 359px) {
+  .portraitRight { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item::details-content, .question { transition: none; }
+  .signal { display: none; }
+}

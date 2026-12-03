@@ -26,6 +26,7 @@ import {
 import type { PortfolioTranslations } from "@/data/translations";
 
 import { SectionReveal } from "../ui/section-reveal";
+import { StackCircuits } from "./stack-circuits";
 
 type StackCopy = PortfolioTranslations["stack"];
 type Skill = StackCopy["skills"][number];
@@ -213,15 +214,15 @@ export function StackConstellation({ copy }: { copy: StackCopy }) {
   return (
     <section id="stack" className="constellation-section relative isolate py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="constellation-backdrop pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
-        <div className="constellation-chart" />
+        <StackCircuits />
       </div>
       <SectionReveal>
         <div className="relative max-w-3xl">
-          <h2 className="constellation-title text-[clamp(2.5rem,5vw,4.6rem)] leading-[1.08] [overflow-wrap:anywhere]">{copy.section.title}</h2>
-          <p className="constellation-intro mt-5 max-w-[60ch] text-base leading-relaxed sm:text-lg">{copy.section.description}</p>
+          <h2 className="constellation-title reveal-item reveal-title text-[clamp(2.5rem,5vw,4.6rem)] leading-[1.08] [overflow-wrap:anywhere]"><span className="reveal-title-content">{copy.section.title}</span></h2>
+          <p className="constellation-intro reveal-item mt-5 max-w-[60ch] text-base leading-relaxed sm:text-lg">{copy.section.description}</p>
         </div>
 
-        <div className="constellation-atlas mt-12 hidden min-[1100px]:block" aria-label={copy.section.title}>
+        <div className="constellation-atlas reveal-item mt-12 hidden min-[1100px]:block" aria-label={copy.section.title}>
           {categoryOrder.map((category) => (
             <span key={category} className={`constellation-group-label constellation-group-${category}`} style={{ left: `${categoryPositions[category].x}%`, top: `${categoryPositions[category].y}%` }}>
               <span className="constellation-group-mark" />{copy.categories[category].label}
@@ -244,7 +245,7 @@ export function StackConstellation({ copy }: { copy: StackCopy }) {
           ))}
         </div>
 
-        <div className="constellation-mobile mt-10 min-[1100px]:hidden" aria-label={copy.section.title}>
+        <div className="constellation-mobile reveal-item mt-10 min-[1100px]:hidden" aria-label={copy.section.title}>
           <div ref={categoryRailRef} className="constellation-mobile-categories" role="group" aria-label={copy.section.title}>
           {categoryOrder.map((category) => (
             <button key={category} type="button" className={`constellation-category-choice constellation-group-${category} ${mobileCategory === category ? "is-active" : ""}`} aria-pressed={mobileCategory === category} aria-controls="constellation-mobile-options" onClick={() => selectCategory(category)}>

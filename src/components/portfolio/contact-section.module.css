@@ -1,0 +1,123 @@
+.section {
+  --contact-ink: #f0eadb;
+  --contact-copy: #c6d9d8;
+  --contact-brass: #cbb184;
+  --contact-line: rgb(203 177 132 / 42%);
+  --contact-surface-start: #284b60;
+  --contact-surface-end: #1b3548;
+  --contact-ambient-blue: rgb(79 138 166 / 18%);
+  --contact-ambient-aqua: rgb(78 142 142 / 11%);
+  --contact-shadow: rgb(4 14 26 / 30%);
+  --contact-hover: #2c4d61;
+  --contact-button: #cbb184;
+  --contact-button-hover: #ddc69e;
+  --contact-button-ink: #102d3b;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(6.5rem, 9vw, 8.5rem) 0 clamp(3rem, 4vw, 4rem);
+  color: var(--contact-ink);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2.5rem, 6vw, 5.5rem); margin-inline: 2rem; }
+.editorial { position: relative; min-width: 0; }
+.eyebrow { color: var(--contact-brass); font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.4rem; }
+.title { max-width: 14ch; font-size: clamp(2.6rem, 4vw, 3.75rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.045em; text-wrap: balance; }
+.description { --reveal-delay: 100ms; max-width: 40ch; margin-top: 1.75rem; color: var(--contact-copy); font-size: 1.0625rem; line-height: 1.85; }
+.description p + p { margin-top: 1rem; }
+.rule { width: 5rem; height: 1px; margin-top: 2rem; background: var(--contact-brass); position: relative; }
+.rule::after { content: ""; position: absolute; width: 5px; height: 5px; right: 0; top: -2px; background: var(--contact-brass); }
+.panelFrame { --reveal-delay: 180ms; position: relative; isolation: isolate; min-width: 0; width: 100%; max-width: 27rem; justify-self: end; border-radius: 0.875rem; box-shadow: 0 0.75rem 1.5rem -0.875rem var(--contact-shadow); }
+.panelFrame::before { content: ""; position: absolute; z-index: -1; inset: -3rem -3.5rem; background: radial-gradient(ellipse 45% 42% at 46% 45%, var(--contact-ambient-blue), transparent 100%), radial-gradient(ellipse 42% 44% at 57% 55%, var(--contact-ambient-aqua), transparent 100%); pointer-events: none; }
+.contactCard { --contact-bevel: 0.875rem; position: relative; isolation: isolate; padding: calc(2rem + 1px); }
+/* Only the two surface layers are clipped; content, shadows and focus stay free. */
+.contactCard::before, .contactCard::after {
+  --contact-cut: var(--contact-bevel);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(var(--contact-cut) 0, calc(100% - var(--contact-cut)) 0, 100% var(--contact-cut), 100% calc(100% - var(--contact-cut)), calc(100% - var(--contact-cut)) 100%, 0 100%, 0 var(--contact-cut));
+}
+.contactCard::before { background: var(--contact-line); transition: background-color 200ms ease; }
+/* Offset each 45-degree cut to keep a single, even 1px brass outline. */
+.contactCard::after { --contact-cut: calc(var(--contact-bevel) - 0.586px); inset: 1px; background: linear-gradient(135deg, var(--contact-surface-start), var(--contact-surface-end)); }
+.emailHeading { display: flex; align-items: center; gap: 0.7rem; color: var(--contact-brass); }
+.cardLabel { font-size: 0.875rem; font-weight: 400; letter-spacing: 0.07em; }
+.emailRow { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.75rem; }
+.address { min-width: 0; flex: 1; font-family: var(--font-space-grotesk), Arial, sans-serif; font-size: clamp(1.05rem, 1.8vw, 1.4rem); line-height: 1.5; letter-spacing: -0.025em; overflow-wrap: anywhere; user-select: text; }
+.messageLink { display: flex; justify-content: center; align-items: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.8rem 1rem; margin-top: 1.5rem; background: var(--contact-button); color: var(--contact-button-ink); border: 1px solid var(--contact-button); border-radius: 0.2rem; font-size: 0.9375rem; font-weight: 600; text-align: center; transition: background-color 200ms, border-color 200ms; }
+.messageLink svg, .network > svg, .copyButton svg { flex-shrink: 0; }
+.copyButton { display: inline-flex; justify-content: center; align-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; color: var(--contact-brass); cursor: pointer; transition: color 200ms; }
+.copyButton[aria-disabled="true"] { cursor: progress; }
+.copyFeedback { font-size: 0.875rem; line-height: 1.6; color: var(--contact-brass); }
+.copyFeedback:not(:empty) { margin-top: 0.25rem; }
+.networks { margin-top: 1.25rem; border-top: 1px solid var(--contact-line); }
+.network { display: flex; align-items: center; gap: 0.9rem; min-height: 5rem; padding: 1rem 0.35rem; transition: background-color 200ms; }
+.network + .network { border-top: 1px solid var(--contact-line); }
+.network > svg { color: var(--contact-brass); }
+.networkText { display: flex; flex-direction: column; min-width: 0; gap: 0.3rem; }
+.networkName { font-family: var(--font-space-grotesk), Arial, sans-serif; font-size: 1rem; }
+.networkDescription { color: var(--contact-copy); font-size: 0.875rem; line-height: 1.5; }
+.externalIcon { margin-left: auto; transition: transform 200ms ease; }
+.section :is(a, button):focus-visible { outline: 2px solid var(--contact-brass); outline-offset: 4px; }
+@media (hover: hover) {
+  .contactCard:hover::before { background: var(--contact-brass); }
+  .messageLink:hover { background: var(--contact-button-hover); border-color: var(--contact-button-hover); }
+  .copyButton:hover { color: var(--contact-ink); }
+  .network:hover { background: var(--contact-hover); }
+  .network:hover .externalIcon { transform: translate(2px, -2px); }
+}
+/* The images and SVGs always share a box and transform, in source-pixel coordinates. */
+.circuits { position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); overflow: clip; pointer-events: none; }
+.brass { position: absolute; pointer-events: none; }
+.brass img { display: block; width: 100%; height: auto; opacity: 0.54; }
+.upperTrace { top: 1.4rem; left: max(-2rem, calc((100vw - 1380px) / 2)); width: clamp(260px, 30vw, 420px); transform: rotate(180deg); }
+.rightRail { top: 5.5rem; right: max(-2.5rem, calc((100vw - 1460px) / 2)); width: clamp(110px, 12vw, 170px); }
+.signal { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #eed8a8; stroke-linecap: round; }
+.signal path { opacity: 0; }
+:global([data-theme="light"]) .section {
+  --contact-ink: #203c52;
+  --contact-copy: #3b566a;
+  --contact-brass: #79603b;
+  --contact-line: rgb(121 96 59 / 44%);
+  --contact-surface-start: #f1f6fa;
+  --contact-surface-end: #dbe6ef;
+  --contact-ambient-blue: rgb(97 148 179 / 14%);
+  --contact-ambient-aqua: rgb(106 163 166 / 11%);
+  --contact-shadow: rgb(36 57 77 / 15%);
+  --contact-hover: #d8e5ee;
+  --contact-button: #6b5636;
+  --contact-button-hover: #59452b;
+  --contact-button-ink: #fffaf0;
+}
+:global([data-theme="light"]) .brass img { opacity: 0.44; }
+:global([data-theme="light"]) .signal { stroke: #806334; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .layout { gap: 2rem; margin-inline: 0.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .contactCard { padding: calc(1.5rem + 1px); }
+  .title { font-size: clamp(2.4rem, 4.5vw, 3rem); }
+  .rightRail { right: -4rem; }
+}
+@media (max-width: 767px) {
+  .section { padding-block: 5.5rem 3rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 32rem; margin-inline: auto; }
+  .panelFrame { justify-self: center; }
+  .title { max-width: 15ch; font-size: clamp(2.4rem, 8vw, 3.2rem); }
+  .description { font-size: 1rem; margin-top: 1.5rem; }
+  .contactCard { padding: calc(1.5rem + 1px); }
+  .address { font-size: clamp(1rem, 4.8vw, 1.4rem); }
+  .upperTrace { width: 230px; left: -2rem; top: 0.6rem; }
+  .rightRail { display: none; }
+}
+@media (max-width: 359px) {
+  .contactCard { padding: calc(1.1rem + 1px); }
+  .messageLink { padding-inline: 0.5rem; font-size: 0.875rem; }
+  .network { gap: 0.65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contactCard::before, .messageLink, .copyButton, .network, .externalIcon { transition: none; }
+  .network:hover .externalIcon { transform: none; }
+  .signal { display: none; }
+}

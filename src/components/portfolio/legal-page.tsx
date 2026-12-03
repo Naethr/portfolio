@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { translations, type Language } from "@/data/translations";
 import { SiteFooter } from "./site-footer";
+import styles from "./legal-page.module.css";
 
 type PageKind = "notice" | "privacy";
 type Section = { heading: string; paragraphs: string[] };
@@ -193,7 +194,7 @@ export function LegalPage({ language, kind }: { language: Language; kind: PageKi
   }
 
   return (
-    <div className="relative z-10 flex min-h-screen flex-col">
+    <div lang={language} className={`${styles.page} relative z-10 flex min-h-screen flex-col`}>
       <header className="legal-header mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-3 border-b border-[var(--border-soft)] px-4 py-5 sm:px-6 lg:px-8">
         <Link href={home} className="theme-text-primary inline-flex min-h-11 items-center font-display text-2xl uppercase tracking-[0.04em]">Théo</Link>
         <nav aria-label={language === "fr" ? "Navigation des pages légales" : "Legal page navigation"} className="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3">

@@ -58,6 +58,7 @@ export type PortfolioTranslations = {
   about: {
     title: string;
     paragraphs: string[];
+    questions: { question: string; answer: string }[];
   };
   timeline: {
     title: string;
@@ -76,6 +77,8 @@ export type PortfolioTranslations = {
     description: string;
   };
   projectShowcase: {
+    detailsLabel: string;
+    closeDetailsLabel: string;
     technologyLabel: string;
     codeLinkLabel: string;
     liveLinkLabel: string;
@@ -96,10 +99,22 @@ export type PortfolioTranslations = {
     skills: SkillCopy[];
   };
   contact: {
+    eyebrow: string;
     title: string;
     description: string;
+    invitation: string;
+    sendMessage: string;
+    copyEmail: string;
+    copied: string;
+    copyError: string;
+    linkedinHint: string;
+    githubHint: string;
+    newWindow: string;
   };
   footer: {
+    sectionsLabel: string;
+    professionalLabel: string;
+    backTop: string;
     rights: string;
     trademarkNotice: string;
     socialLinks: ProjectLink[];
@@ -479,9 +494,9 @@ export const translations = {
     navigationLinks,
     hero: {
       headline: "Théo Villalba",
-      role: "Développeur Fullstack",
+      role: "Développeur Fullstack & IA",
       introduction:
-        "Je conçois des applications web claires et durables, de l’interface à la logique métier.",
+        "J'aime coder, expérimenter et donner vie à de nouvelles idées.\nBienvenue sur mon site !",
       projectsCta: "Voir les projets",
       contactCta: "Me contacter",
       waypointsLabel: "Accès aux sections",
@@ -494,9 +509,23 @@ export const translations = {
     about: {
       title: "Derrière l’écran",
       paragraphs: [
-        "Je suis Théo, développeur full-stack passionné par le développement web et les nouvelles technologies.",
-        "Après une reconversion récente, je construis des applications web modernes, maintenables et orientées produit, avec une attention portée à la clarté du code, à l’expérience utilisateur et à la simplicité des solutions.",
-        "J’aime transformer une idée en produit concret, apprendre vite, itérer proprement et créer des projets utiles.",
+        "Pour moi, le développement est avant tout une façon de créer, de résoudre des problèmes et de donner vie à des idées.",
+        "Curieux de nature, je m'intéresse autant au développement web qu'à l'intelligence artificielle et aux nouvelles technologies. J'aime découvrir de nouveaux outils, comprendre leurs possibilités et les mettre en pratique à travers mes projets.",
+        "Ce qui me motive, c'est de construire des choses utiles, agréables à utiliser et pensées pour durer. J'apprécie autant le cheminement d'un projet que son résultat final."
+      ],
+      questions: [
+        {
+          "question": "Quelle est ta philosophie de développement ?",
+          "answer": "Faire simple, sans faire simpliste. Je privilégie les solutions claires, maintenables et adaptées aux besoins réels d'un projet. J'aime construire progressivement, comprendre mes choix techniques et améliorer ce qui existe plutôt que d'ajouter de la complexité inutile."
+        },
+        {
+          "question": "Comment concilies-tu créativité et rigueur technique ?",
+          "answer": "J'aime expérimenter librement, explorer différentes idées et sortir des sentiers battus. Mais lorsqu'il s'agit de concrétiser ces idées, j'accorde une réelle importance à la qualité du code, aux performances et à l'expérience utilisateur. Pour moi, la rigueur technique n'est pas un frein à la créativité : c'est ce qui permet de lui donner vie durablement."
+        },
+        {
+          "question": "Qu'apprécies-tu dans le travail en équipe ?",
+          "answer": "Les échanges d'idées, le partage de connaissances et les retours constructifs. J'aime proposer des solutions, mais aussi remettre mes choix en question lorsqu'une meilleure approche se présente. Pour moi, un bon projet se construit aussi en apprenant des autres."
+        }
       ],
     },
     timeline: {
@@ -517,10 +546,12 @@ export const translations = {
         "Des applications et des sites conçus avec attention, de l’interface à la logique métier.",
     },
     projectShowcase: {
+      detailsLabel: "Voir les détails",
+      closeDetailsLabel: "Fermer la fiche",
       technologyLabel: "Technologies",
       codeLinkLabel: "Voir sur GitHub",
       liveLinkLabel: "Voir le site",
-      openScreenshotLabel: "Ouvrir la capture",
+      openScreenshotLabel: "Agrandir la capture",
       screenshotDialogLabel: "Capture agrandie",
       closeScreenshotLabel: "Fermer la capture",
       comingSoonLabel: "Lien à venir",
@@ -544,11 +575,22 @@ export const translations = {
       skills: frSkills,
     },
     contact: {
-      title: "Une idée, une question, ou simplement envie d’échanger ?",
-      description:
-        "Je suis disponible pour tous vos projets, ainsi que vos opportunités et discussions autour du développement web.",
+      eyebrow: "Prenons contact",
+      title: "Parlons de la suite.",
+      description: "Un projet en tête, une opportunité professionnelle ou simplement envie de discuter tech ?",
+      invitation: "Je serai ravi d'échanger avec vous.",
+      sendMessage: "M'envoyer un message",
+      copyEmail: "Copier l'adresse email",
+      copied: "Adresse copiée",
+      copyError: "Copie indisponible. Vous pouvez sélectionner l'adresse ci-dessus pour la copier manuellement.",
+      linkedinHint: "Échangeons professionnellement",
+      githubHint: "Explorez mon code",
+      newWindow: " (nouvel onglet)",
     },
     footer: {
+      sectionsLabel: "Sections du portfolio",
+      professionalLabel: "Liens professionnels",
+      backTop: "Retour en haut",
       rights: "© 2026 Théo Villalba. Tous droits réservés.",
       trademarkNotice:
         "Les marques, logos et noms de produits tiers appartiennent à leurs propriétaires respectifs.",
@@ -583,9 +625,9 @@ export const translations = {
     ],
     hero: {
       headline: "Théo Villalba",
-      role: "Full-Stack Developer",
+      role: "Full-Stack Developer & AI",
       introduction:
-        "I build clear, lasting web applications, from interface to business logic.",
+        "I enjoy coding, experimenting, and bringing new ideas to life.\nWelcome to my website!",
       projectsCta: "View projects",
       contactCta: "Contact me",
       waypointsLabel: "Section shortcuts",
@@ -598,9 +640,23 @@ export const translations = {
     about: {
       title: "Behind the screen",
       paragraphs: [
-        "I’m Théo, a full-stack developer passionate about web development and new technologies.",
-        "After a recent career change, I build modern, maintainable and product-minded web applications, with attention to code clarity, user experience and simple solutions.",
-        "I enjoy turning an idea into a concrete product, learning quickly, iterating cleanly and creating useful projects.",
+        "For me, software development is first and foremost a way to create, solve problems, and bring ideas to life.",
+        "Naturally curious, I'm just as interested in web development as I am in artificial intelligence and emerging technologies. I enjoy discovering new tools, understanding their potential, and putting them into practice through my projects.",
+        "What motivates me is building useful things that are enjoyable to use and designed to last. I enjoy the process of developing a project just as much as the end result."
+      ],
+      questions: [
+        {
+          "question": "What is your development philosophy?",
+          "answer": "Keep things simple without oversimplifying. I favour clear, maintainable solutions that meet the actual needs of a project. I like building incrementally, understanding my technical decisions, and improving what already exists rather than adding unnecessary complexity."
+        },
+        {
+          "question": "How do you balance creativity and technical rigour?",
+          "answer": "I enjoy experimenting freely, exploring different ideas, and thinking outside the box. But when it comes to bringing those ideas to life, I care deeply about code quality, performance, and user experience. To me, technical rigour doesn't limit creativity: it gives creative ideas a solid foundation to last."
+        },
+        {
+          "question": "What do you enjoy about teamwork?",
+          "answer": "Exchanging ideas, sharing knowledge, and receiving constructive feedback. I enjoy proposing solutions, but I'm also willing to reconsider my decisions when a better approach emerges. To me, building a successful project also means learning from others."
+        }
       ],
     },
     timeline: {
@@ -621,10 +677,12 @@ export const translations = {
         "Applications and websites built with care, from interface to business logic.",
     },
     projectShowcase: {
+      detailsLabel: "View details",
+      closeDetailsLabel: "Close details",
       technologyLabel: "Technologies",
       codeLinkLabel: "View on GitHub",
       liveLinkLabel: "View website",
-      openScreenshotLabel: "Open screenshot",
+      openScreenshotLabel: "Enlarge screenshot",
       screenshotDialogLabel: "Enlarged screenshot",
       closeScreenshotLabel: "Close screenshot",
       comingSoonLabel: "Coming soon",
@@ -648,11 +706,22 @@ export const translations = {
       skills: enSkills,
     },
     contact: {
-      title: "Have an idea, a question, or just want to talk?",
-      description:
-        "I’m available for your projects, opportunities, and conversations around web development.",
+      eyebrow: "Get in touch",
+      title: "Let's talk about what's next.",
+      description: "Have a project in mind, a career opportunity, or just feel like talking tech?",
+      invitation: "I'd be happy to hear from you.",
+      sendMessage: "Send me a message",
+      copyEmail: "Copy email address",
+      copied: "Email copied",
+      copyError: "Copy unavailable. You can select the address above to copy it manually.",
+      linkedinHint: "Let's connect professionally",
+      githubHint: "Explore my code",
+      newWindow: " (new tab)",
     },
     footer: {
+      sectionsLabel: "Portfolio sections",
+      professionalLabel: "Professional links",
+      backTop: "Back to top",
       rights: "© 2026 Théo Villalba. All rights reserved.",
       trademarkNotice:
         "Third-party trademarks, logos and product names belong to their respective owners.",

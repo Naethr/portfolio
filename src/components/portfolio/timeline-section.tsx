@@ -24,7 +24,8 @@ const icons = {
 const monochrome = new Set(["github", "vercel", "nextjs", "express"]);
 const mediaQuery = "(prefers-reduced-motion: reduce)";
 const getReducedMotion = () => window.matchMedia(mediaQuery).matches;
-const serverReducedMotion = () => true;
+// The server cannot know a browser preference. React reuses this snapshot for hydration.
+const serverReducedMotion = (): boolean | null => null;
 function subscribeReducedMotion(callback: () => void) {
   const query = window.matchMedia(mediaQuery);
   query.addEventListener("change", callback);
@@ -73,6 +74,7 @@ export function TimelineSection({ copy }: { copy: TimelineCopy }) {
   const [paused, setPaused] = useState(false);
   const [announced, setAnnounced] = useState<number | null>(null);
   const reduced = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, serverReducedMotion);
+  const motionReduced = reduced === true;
 
   useEffect(() => {
     if (!section.current || !viewport.current || !track.current || !sequence.current) return;
@@ -85,25 +87,28 @@ export function TimelineSection({ copy }: { copy: TimelineCopy }) {
   }, [copy.items.length]);
 
   useEffect(() => { controller.current?.pause(paused); }, [paused, copy.items.length]);
-  useEffect(() => { controller.current?.reduce(reduced); }, [reduced, copy.items.length]);
+  useEffect(() => {
+    // Until hydration resolves the preference, keep the controller's own matchMedia value.
+    if (reduced !== null) controller.current?.reduce(reduced);
+  }, [reduced, copy.items.length]);
 
   return (
     <section ref={section} id="parcours" aria-labelledby="timeline-title" className={styles.section}>
       <div aria-hidden="true" className={styles.backdrop}><div className={styles.landscape} /></div>
       <header className={styles.header}>
         <div className={styles.heading}>
-          <h3 id="timeline-title" className={styles.title}>{copy.title}</h3>
-          <p className={styles.intro}>{copy.description}</p>
+          <h3 id="timeline-title" className={`${styles.title} reveal-item reveal-title`}><span className="reveal-title-content">{copy.title}</span></h3>
+          <p className={`${styles.intro} reveal-item reveal-timeline-intro`}>{copy.description}</p>
         </div>
-        <div className={styles.controls}>
+        <div className={`${styles.controls} reveal-item reveal-opacity-only reveal-timeline-controls`}>
           <button type="button" onClick={() => controller.current?.navigate(-1)} aria-label={copy.previousLabel} aria-controls="timeline-viewport"><ArrowLeft size={20} aria-hidden="true" /></button>
-          <button type="button" onClick={() => setPaused((value) => !value)} disabled={reduced} aria-pressed={paused || reduced} aria-label={reduced ? copy.reducedMotionLabel : paused ? copy.playLabel : copy.pauseLabel} title={reduced ? copy.reducedMotionLabel : paused ? copy.playLabel : copy.pauseLabel}>
-            {paused || reduced ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+          <button type="button" onClick={() => setPaused((value) => !value)} disabled={motionReduced} aria-pressed={paused || motionReduced} aria-label={motionReduced ? copy.reducedMotionLabel : paused ? copy.playLabel : copy.pauseLabel} title={motionReduced ? copy.reducedMotionLabel : paused ? copy.playLabel : copy.pauseLabel}>
+            {paused || motionReduced ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
           </button>
           <button type="button" onClick={() => controller.current?.navigate(1)} aria-label={copy.nextLabel} aria-controls="timeline-viewport"><ArrowRight size={20} aria-hidden="true" /></button>
         </div>
       </header>
-      <div ref={viewport} id="timeline-viewport" className={styles.viewport} role="group" aria-label={copy.navigationLabel} tabIndex={0} onKeyDown={(event) => {
+      <div ref={viewport} id="timeline-viewport" className={`${styles.viewport} reveal-item reveal-opacity-only reveal-timeline-viewport`} role="group" aria-label={copy.navigationLabel} tabIndex={0} onKeyDown={(event) => {
         if (event.target !== event.currentTarget) return;
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -119,7 +124,7 @@ export function TimelineSection({ copy }: { copy: TimelineCopy }) {
           ))}
         </div>
       </div>
-      <p className={styles.hint}>{reduced ? copy.reducedMotionLabel : copy.interactionHint}</p>
+      <p className={styles.hint}>{motionReduced ? copy.reducedMotionLabel : copy.interactionHint}</p>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{announced !== null && copy.items[announced] ? `${copy.items[announced].period} — ${copy.items[announced].title}` : ""}</p>
     </section>
   );
