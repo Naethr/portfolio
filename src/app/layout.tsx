@@ -20,37 +20,32 @@ const spaceGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://theovillalba.dev"),
   title: {
-    default: "Théo Villalba | Développeur Web Fullstack",
+    default: "Théo Villalba | Développeur Fullstack & IA à Lyon",
     template: "%s | Théo Villalba",
   },
   description:
-    "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
-  keywords: [
-    "Théo Villalba",
-    "Développeur Web Fullstack",
-    "Portfolio Next.js",
-    "React",
-    "Ruby on Rails",
-    "Refonte frontend",
-  ],
+    "Théo Villalba, développeur Fullstack & IA à Lyon. Découvrez mes projets d’applications web avec Ruby on Rails, React et Next.js, ainsi que mon parcours.",
   openGraph: {
-    title: "Théo Villalba | Développeur Web Fullstack",
+    title: "Théo Villalba | Développeur Fullstack & IA à Lyon",
     description:
-      "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
+      "Théo Villalba, développeur Fullstack & IA à Lyon. Découvrez mes projets d’applications web avec Ruby on Rails, React et Next.js, ainsi que mon parcours.",
+    url: "/",
     type: "website",
     locale: "fr_FR",
     siteName: "Portfolio Théo Villalba",
+    images: [
+      {
+        url: "/images/portfolio-index.jpg",
+        width: 1440,
+        height: 1000,
+        alt: "Théo Villalba — Développeur Fullstack & IA",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Théo Villalba | Développeur Web Fullstack",
-    description:
-      "Développeur Web Fullstack. Découvrez mes projets et mon parcours.",
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 
